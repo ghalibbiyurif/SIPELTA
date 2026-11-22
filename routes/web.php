@@ -18,12 +18,22 @@ Route::middleware('supabase.auth')->group(function () {
     Route::get('/admin', [PageController::class, 'adminDashboard'])
         ->middleware('supabase.role:admin')
         ->name('admin.dashboard');
+    Route::get('/admin/tren-pelanggaran', [PageController::class, 'adminViolationTrends'])
+        ->middleware('supabase.role:admin')
+        ->name('admin.trends');
+
     Route::get('/guru', [PageController::class, 'guruDashboard'])
         ->middleware('supabase.role:admin,guru')
         ->name('guru.dashboard');
+    Route::get('/guru/{page}', [PageController::class, 'guruPage'])
+        ->whereIn('page', ['catat-keterlambatan', 'periksa-barang', 'verifikasi-laporan', 'riwayat-pelanggaran'])
+        ->middleware('supabase.role:admin,guru')
+        ->name('guru.page');
+
     Route::get('/osis', [PageController::class, 'osisDashboard'])
         ->middleware('supabase.role:osis')
         ->name('osis.dashboard');
+
     Route::get('/data-master', [PageController::class, 'dataMaster'])
         ->middleware('supabase.role:admin')
         ->name('data-master');
@@ -57,9 +67,6 @@ Route::middleware('supabase.auth')->group(function () {
         Route::post('/laporan', [ViolationReportController::class, 'store'])->name('reports.store');
         Route::post('/barang-sitaan', [ConfiscatedItemController::class, 'store'])->name('confiscated-items.store');
         Route::get('/laporan/export', [ViolationReportController::class, 'export'])->name('reports.export');
-    });
-
-    Route::middleware('supabase.role:admin,guru')->group(function () {
         Route::patch('/laporan/{report}/verifikasi', [ViolationReportController::class, 'verify'])->whereNumber('report')->name('reports.verify');
         Route::patch('/barang-sitaan/{item}/kembali', [ConfiscatedItemController::class, 'returnItem'])->whereNumber('item')->name('confiscated-items.return');
     });

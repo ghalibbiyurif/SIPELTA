@@ -7,7 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="sipelta-body">
-    @php($role = session('supabase_user.role'))
+    @php($role = session('supabase_user.role', 'admin'))
     <div class="sipelta-shell">
         <aside class="sipelta-sidebar">
             <div class="brand-box">
@@ -19,64 +19,40 @@
             </div>
 
             <nav class="side-nav">
-                <div class="nav-label">{{ $role === 'osis' ? 'Akses Pengurus OSIS' : 'Menu utama' }}</div>
-                <a href="{{ $role === 'admin' ? route('admin.dashboard') : ($role === 'osis' ? route('osis.dashboard') : route('guru.dashboard')) }}" class="nav-item {{ request()->routeIs('admin.dashboard', 'guru.dashboard', 'osis.dashboard') ? 'active' : '' }}">
+                <div class="nav-label">Menu utama</div>
+                <a href="{{ route('admin.dashboard') }}" class="nav-item{{ request()->routeIs('admin.dashboard') ? ' active' : '' }}">
                     <span class="nav-icon">▣</span>
                     <span>Dashboard</span>
                 </a>
-                @if (in_array($role, ['admin', 'guru'], true))
-                    <a href="{{ route('guru.dashboard') }}#form-laporan" class="nav-item">
-                        <span class="nav-icon">◫</span>
-                        <span>Catat Keterlambatan</span>
-                    </a>
-                    <a href="{{ route('guru.dashboard') }}#form-sitaan" class="nav-item">
-                        <span class="nav-icon">◌</span>
-                        <span>Periksa Barang Bawaan</span>
-                    </a>
-                @endif
-                @if (in_array($role, ['admin', 'guru'], true))
-                    <a href="{{ route('guru.dashboard') }}#verifikasi" class="nav-item">
-                        <span class="nav-icon">◈</span>
-                        <span>Verifikasi Laporan</span>
-                    </a>
-                    <a href="{{ route('guru.dashboard') }}#riwayat" class="nav-item">
-                        <span class="nav-icon">◍</span>
-                        <span>Riwayat Pelanggaran</span>
-                    </a>
-                @endif
-                @if ($role === 'osis')
-                    <a href="{{ route('osis.dashboard') }}#form-inspeksi" class="nav-item">
-                        <span class="nav-icon">◌</span>
-                        <span>Periksa Kerapihan Siswa</span>
-                    </a>
-                    <a href="{{ route('osis.dashboard') }}#riwayat-saya" class="nav-item">
-                        <span class="nav-icon">◍</span>
-                        <span>Riwayat Laporan Saya</span>
-                    </a>
-                @endif
-                @if ($role === 'admin')
-                    <a href="{{ route('admin.dashboard') }}#riwayat" class="nav-item">
+                <a href="{{ route('admin.trends') }}" class="nav-item{{ request()->routeIs('admin.trends') ? ' active' : '' }}">
+                    <span class="nav-icon">◈</span>
+                    <span>Tren Pelanggaran</span>
+                </a>
+                <a href="{{ route('admin.dashboard') }}#riwayat" class="nav-item">
                     <span class="nav-icon">◍</span>
                     <span>Riwayat Pelanggaran</span>
-                    </a>
-                    <a href="{{ route('data-master') }}" class="nav-item {{ request()->routeIs('data-master', 'students.*', 'master-data.*') ? 'active' : '' }}">
-                        <span class="nav-icon">◎</span>
-                        <span>Kelola Data Master</span>
-                    </a>
-                @endif
+                </a>
+                <a href="{{ route('data-master') }}" class="nav-item{{ request()->routeIs('data-master', 'students.*', 'master-data.*') ? ' active' : '' }}">
+                    <span class="nav-icon">◎</span>
+                    <span>Kelola Data Master</span>
+                </a>
             </nav>
 
-            <div class="sidebar-user">
-                <div class="user-avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(session('supabase_user.full_name', 'U'), 0, 1)) }}</div>
-                <div>
-                    <div class="user-name">{{ session('supabase_user.full_name') }}</div>
-                    <div class="user-role">{{ strtoupper($role ?? '') }}</div>
-                </div>
-            </div>
-            <form action="{{ route('logout') }}" method="POST" id="logout-form">
-                @csrf
-                <button type="submit">Keluar</button>
-            </form>
+            <a href="{{ route('login') }}" class="sidebar-user" aria-label="Kembali ke halaman login untuk memilih peran">
+                <span class="user-avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(session('supabase_user.full_name', 'A'), 0, 1)) }}</span>
+                <span class="sidebar-user-identity">
+                    <span class="user-name">{{ session('supabase_user') ? session('supabase_user.full_name') : 'Kembali ke Login' }}</span>
+                    <span class="user-role">Pilih peran: Admin</span>
+                </span>
+                <span aria-hidden="true">↪</span>
+            </a>
+
+            @if (session('supabase_user'))
+                <form action="{{ route('logout') }}" method="POST" id="logout-form" style="padding: 10px 16px;">
+                    @csrf
+                    <button type="submit" class="ghost-btn small" style="width: 100%; justify-content: center; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);">Keluar</button>
+                </form>
+            @endif
         </aside>
 
         <main class="sipelta-page">

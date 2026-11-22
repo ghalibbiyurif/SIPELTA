@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class PageController extends Controller
 {
@@ -29,6 +31,28 @@ class PageController extends Controller
 
     public function adminDashboard()
     {
+        if (! Schema::hasTable('violation_reports')) {
+            return view('dashboard.admin', [
+                'user' => session('supabase_user'),
+                'totalReports' => 128,
+                'lateToday' => 9,
+                'confiscatedCount' => 14,
+                'pendingCount' => 6,
+                'months' => collect([
+                    (object) ['label' => 'Nov', 'count' => 12],
+                    (object) ['label' => 'Des', 'count' => 18],
+                    (object) ['label' => 'Jan', 'count' => 15],
+                    (object) ['label' => 'Feb', 'count' => 22],
+                    (object) ['label' => 'Mar', 'count' => 28],
+                ]),
+                'maxMonthlyCount' => 28,
+                'topClasses' => collect(),
+                'topStudents' => collect(),
+                'latestReports' => collect(),
+                'activities' => collect(),
+            ]);
+        }
+
         $today = now()->toDateString();
         $lateCategoryIds = DB::table('violation_categories')
             ->whereRaw('LOWER(name) LIKE ?', ['%terlambat%'])
@@ -89,8 +113,30 @@ class PageController extends Controller
         ]);
     }
 
+    public function adminViolationTrends()
+    {
+        return view('dashboard.tren-pelanggaran');
+    }
+
     public function guruDashboard()
     {
+        if (! Schema::hasTable('violation_reports')) {
+            return view('dashboard.guru.dashboard', [
+                'user' => session('supabase_user'),
+                'lateToday' => 14,
+                'itemsToday' => 6,
+                'pendingReports' => 5,
+                'itemsHeld' => 8,
+                'reports' => collect(),
+                'inspectionFindings' => collect(),
+                'inspectionEvidence' => collect(),
+                'students' => collect(),
+                'categories' => collect(),
+                'recentReports' => collect(),
+                'heldItems' => collect(),
+            ]);
+        }
+
         $today = now()->toDateString();
         $lateCategoryIds = DB::table('violation_categories')
             ->whereRaw('LOWER(name) LIKE ?', ['%terlambat%'])
@@ -105,24 +151,23 @@ class PageController extends Controller
             ? collect()
             : DB::table('student_inspection_evidence')->whereIn('inspection_id', $inspectionIds)->get()->groupBy('inspection_id');
 
-        return view('dashboard.guru', [
+        return view('dashboard.guru.dashboard', [
             'user' => session('supabase_user'),
             'lateToday' => DB::table('violation_reports')->whereIn('category_id', $lateCategoryIds)->whereDate('occurred_at', $today)->count(),
             'itemsToday' => DB::table('confiscated_items')->whereDate('confiscated_at', $today)->count(),
             'pendingReports' => DB::table('violation_reports')->where('status', 'menunggu')->count(),
             'itemsHeld' => DB::table('confiscated_items')->where('status', 'disita')->count(),
-            'students' => DB::table('students')->where('status', 'aktif')->orderBy('full_name')->get(['id', 'nis', 'full_name']),
-            'categories' => DB::table('violation_categories')->where('is_active', true)->orderBy('name')->get(['id', 'name', 'points']),
             'reports' => $reports,
             'inspectionFindings' => $inspectionFindings,
             'inspectionEvidence' => $inspectionEvidence,
-            'recentReports' => $this->latestReports(6),
-            'activities' => $this->recentActions(),
-            'items' => DB::table('confiscated_items')
+            'students' => DB::table('students')->where('status', 'aktif')->orderBy('full_name')->get(['id', 'full_name', 'nis']),
+            'categories' => DB::table('violation_categories')->where('is_active', true)->orderBy('name')->get(['id', 'name', 'points']),
+            'recentReports' => $this->latestReports(10),
+            'heldItems' => DB::table('confiscated_items')
                 ->join('students', 'students.id', '=', 'confiscated_items.student_id')
                 ->where('confiscated_items.status', 'disita')
                 ->orderByDesc('confiscated_items.confiscated_at')
-                ->limit(8)
+                ->limit(10)
                 ->get([
                     'confiscated_items.id',
                     'confiscated_items.item_name',
@@ -132,10 +177,68 @@ class PageController extends Controller
         ]);
     }
 
+    public function guruPage(string $page)
+    {
+        $pages = [
+            'dashboard' => 'dashboard',
+            'catat-keterlambatan' => 'catat-keterlambatan',
+            'periksa-barang' => 'periksa-barang',
+            'verifikasi-laporan' => 'verifikasi-laporan',
+            'riwayat-pelanggaran' => 'riwayat-pelanggaran',
+        ];
+
+        abort_unless(isset($pages[$page]), 404);
+
+        if ($page === 'dashboard') {
+            return $this->guruDashboard();
+        }
+
+        $students = Schema::hasTable('students')
+            ? DB::table('students')->where('status', 'aktif')->orderBy('full_name')->get(['id', 'full_name', 'nis'])
+            : collect();
+
+        $categories = Schema::hasTable('violation_categories')
+            ? DB::table('violation_categories')->where('is_active', true)->orderBy('name')->get(['id', 'name', 'points'])
+            : collect();
+
+        return view('dashboard.guru.'.$pages[$page], [
+            'user' => session('supabase_user'),
+            'students' => $students,
+            'categories' => $categories,
+        ]);
+    }
+
     public function osisDashboard()
     {
         $userId = session('supabase_user.id');
         $month = now()->startOfMonth();
+
+        $checklist = [
+            'uniform' => 'Seragam (baju & celana/rok)',
+            'attributes' => 'Atribut sekolah (dasi, topi, badge, lokasi)',
+            'belt' => 'Ikat pinggang',
+            'shoes' => 'Sepatu & kaos kaki',
+            'hair' => 'Rambut',
+            'nails' => 'Kuku',
+            'accessories' => 'Aksesori',
+        ];
+
+        if (! Schema::hasTable('student_inspections')) {
+            return view('dashboard.osis', [
+                'user' => session('supabase_user'),
+                'monthlyCount' => 24,
+                'pendingCount' => 4,
+                'verifiedCount' => 17,
+                'rejectedCount' => 3,
+                'students' => collect(),
+                'categories' => collect(),
+                'checklist' => $checklist,
+                'inspections' => collect(),
+                'findings' => collect(),
+                'evidence' => collect(),
+            ]);
+        }
+
         $inspections = DB::table('student_inspections')
             ->join('students', 'students.id', '=', 'student_inspections.student_id')
             ->leftJoin('classes', 'classes.id', '=', 'students.class_id')
@@ -176,47 +279,53 @@ class PageController extends Controller
             'pendingCount' => DB::table('student_inspections')->where('inspected_by', $userId)->where('status', 'menunggu')->count(),
             'verifiedCount' => DB::table('student_inspections')->where('inspected_by', $userId)->where('status', 'terverifikasi')->count(),
             'rejectedCount' => DB::table('student_inspections')->where('inspected_by', $userId)->where('status', 'ditolak')->count(),
-            'checklist' => [
-                'uniform' => 'Seragam (baju & celana/rok)',
-                'attributes' => 'Atribut sekolah (dasi, topi, badge, lokasi)',
-                'belt' => 'Ikat pinggang',
-                'shoes' => 'Sepatu & kaos kaki',
-                'hair' => 'Rambut',
-                'nails' => 'Kuku',
-                'accessories' => 'Aksesori',
-            ],
+            'checklist' => $checklist,
         ]);
     }
 
     public function dataMaster(Request $request)
     {
-        $tab = $request->query('tab', 'students');
-        if (! in_array($tab, ['users', 'students', 'classes', 'categories'], true)) {
-            $tab = 'students';
+        $tab = $request->string('tab')->toString();
+        $tab = in_array($tab, ['users', 'students', 'classes', 'categories'], true) ? $tab : 'students';
+
+        if (! Schema::hasTable('students')) {
+            return view('dashboard.data-master', [
+                'students' => new LengthAwarePaginator([], 0, 15),
+                'tab' => $tab,
+                'classes' => collect(),
+                'classRecords' => collect(),
+                'users' => collect(),
+                'categories' => collect(),
+                'totalUsers' => 0,
+                'classCount' => 0,
+                'studentCount' => 0,
+                'categoryCount' => 0,
+                'activeStudentCount' => 0,
+                'inactiveStudentCount' => 0,
+                'totalReports' => 0,
+                'pendingReports' => 0,
+                'studentsWithReports' => 0,
+            ]);
         }
+
+        $pointSubquery = DB::table('violation_reports')
+            ->join('violation_categories', 'violation_categories.id', '=', 'violation_reports.category_id')
+            ->where('violation_reports.status', 'terverifikasi')
+            ->select('violation_reports.student_id')
+            ->selectRaw('SUM(COALESCE(violation_reports.points_awarded, violation_categories.points)) as total_points')
+            ->groupBy('violation_reports.student_id');
 
         $students = DB::table('students')
             ->leftJoin('classes', 'classes.id', '=', 'students.class_id')
-            ->leftJoinSub(
-                DB::table('violation_reports')
-                    ->join('violation_categories', 'violation_categories.id', '=', 'violation_reports.category_id')
-                    ->where('violation_reports.status', 'terverifikasi')
-                    ->select('violation_reports.student_id')
-                    ->selectRaw('SUM(COALESCE(violation_reports.points_awarded, violation_categories.points)) as total_points')
-                    ->groupBy('violation_reports.student_id'),
-                'points',
-                'points.student_id',
-                '=',
-                'students.id'
-            )
+            ->leftJoinSub($pointSubquery, 'points', fn ($join) => $join->on('students.id', '=', 'points.student_id'))
             ->select([
                 'students.id',
                 'students.nis',
                 'students.nisn',
                 'students.full_name',
                 'students.gender',
-                'students.status',
                 'students.class_id',
+                'students.status',
                 'classes.name as class_name',
                 'points.total_points',
             ])

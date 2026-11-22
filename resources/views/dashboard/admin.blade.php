@@ -9,6 +9,7 @@
             <h2>Selamat datang, {{ $user['full_name'] ?? 'Admin' }}</h2>
         </div>
         <div class="top-actions">
+            <a class="ghost-btn" href="{{ route('admin.trends') }}">Lihat Tren</a>
             <a class="ghost-btn" href="{{ route('reports.export') }}">Export Laporan CSV</a>
         </div>
     </div>
@@ -67,33 +68,31 @@
             @forelse ($topClasses as $class)
                 <div class="bar-item">
                     <span>{{ $class->name }}</span>
-                    <div class="bar-track"><i style="width: {{ max(4, (int) round($class->case_count / max(1, (int) $topClasses->max('case_count')) * 100)) }}%"></i></div>
-                    <strong>{{ number_format($class->case_count) }}</strong>
+                    <strong>{{ number_format($class->case_count) }} kasus</strong>
                 </div>
             @empty
-                <p>Belum ada data laporan per kelas.</p>
+                <p>Belum ada data laporan kelas.</p>
             @endforelse
         </article>
         <article class="mini-panel">
-            <div class="mini-header"><h3>Poin Pelanggaran Terverifikasi</h3><span>Akumulasi poin</span></div>
-            <ul class="student-risk-list">
-                @forelse ($topStudents as $student)
-                    <li>
-                        <span class="avatar blue">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($student->full_name, 0, 1)) }}</span>
-                        <div><strong>{{ $student->full_name }}</strong><small>{{ $student->class_name ?? 'Kelas belum ditentukan' }}</small></div>
-                        <span class="pill warning">{{ number_format($student->total_points) }} poin</span>
-                    </li>
-                @empty
-                    <li>Belum ada pelanggaran terverifikasi.</li>
-                @endforelse
-            </ul>
+            <div class="mini-header"><h3>Siswa dengan Poin Tertinggi</h3><span>Status terverifikasi</span></div>
+            @forelse ($topStudents as $student)
+                <div class="bar-item">
+                    <span>{{ $student->full_name }} ({{ $student->class_name ?? '—' }})</span>
+                    <strong>{{ number_format($student->total_points) }} poin</strong>
+                </div>
+            @empty
+                <p>Belum ada data poin siswa terverifikasi.</p>
+            @endforelse
         </article>
     </section>
 
     <section class="table-panel" id="riwayat">
         <div class="table-header">
             <h3>Laporan Pelanggaran Terbaru</h3>
-            <a class="primary-btn small" href="{{ route('guru.dashboard') }}#verifikasi">Lihat Verifikasi</a>
+            <div class="table-tools">
+                <a class="primary-btn small" href="{{ route('reports.export') }}">Export Semua</a>
+            </div>
         </div>
         <div class="table-scroll">
             <table>
