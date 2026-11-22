@@ -13,13 +13,13 @@
     </div>
 
     <section class="guru-stat-grid">
-        <article class="guru-stat-card"><div class="guru-stat-title">Keterlambatan Hari Ini <span>◷</span></div><strong>14 <small>Siswa</small></strong><p>◉ Tercatat di Pos Gerbang Barat</p></article>
-        <article class="guru-stat-card"><div class="guru-stat-title">Pemeriksaan Barang Hari Ini <span>▤</span></div><strong>6 <small>Siswa</small></strong><p>2 HP disita · 4 aksesori</p></article>
-        <article class="guru-stat-card guru-stat-warning"><div class="guru-stat-title">Prioritas Tindakan <span>!</span></div><strong>5 <small>Laporan Temuan</small></strong><p>Butuh validasi Guru BK hari ini</p></article>
-        <article class="guru-stat-card"><div class="guru-stat-title">Barang Sitaan Belum Diambil <span>♙</span></div><strong>8 <small>Barang</small></strong><p>Tersimpan aman di loker BK</p></article>
+        <article class="guru-stat-card"><div class="guru-stat-title">Keterlambatan Hari Ini <span>◷</span></div><strong>14 <small>Siswa</small></strong><!--<p>◉ Tercatat di Pos Gerbang Barat</p>--></article>
+        <article class="guru-stat-card"><div class="guru-stat-title">Pemeriksaan Barang Hari Ini <span>▤</span></div><strong>6 <small>Siswa</small></strong><!--<p>2 HP disita · 4 aksesori</p>--></article>
+        <article class="guru-stat-card guru-stat-warning"><div class="guru-stat-title">Prioritas Tindakan <span>!</span></div><strong>5 <small>Laporan Temuan</small></strong><!--<p>Butuh validasi Guru BK hari ini</p>--></article>
+        <article class="guru-stat-card"><div class="guru-stat-title">Barang Sitaan Belum Diambil <span>♙</span></div><strong>8 <small>Barang</small></strong><!--<p>Tersimpan aman di loker BK</p>--></article>
     </section>
 
-    <div class="guru-section-heading"><h2>⚡ Aksi Cepat Guru Piket</h2><span>Operasi cepat penegakan tata tertib</span></div>
+    <div class="guru-section-heading"><h2>Aksi Cepat Guru Piket</h2><span>Operasi cepat penegakan tata tertib</span></div>
     <section class="guru-action-grid">
         <a class="guru-action-card" href="{{ route('guru.page', 'catat-keterlambatan') }}"><span class="guru-icon-tile">◷</span><h3>Catat Keterlambatan</h3><p>Input keterlambatan siswa di gerbang secara instan lewat NISN atau nama lengkap.</p><strong>Buka Formulir →</strong></a>
         <a class="guru-action-card" href="{{ route('guru.page', 'periksa-barang') }}"><span class="guru-icon-tile">⚒</span><h3>Periksa Barang Bawaan</h3><p>Pencatatan sitaan smartphone saat KBM, rokok elektrik, atau atribut non-standar.</p><strong>Mulai Pemeriksaan →</strong></a>

@@ -1,11 +1,29 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIPELTA | Dashboard OSIS</title>
-</head>
-<body>
-    <h1>Dashboard OSIS</h1>
-</body>
-</html>
+@php
+    $osisPage = request()->query('page', 'dashboard');
+    $osisPageTitles = [
+        'dashboard' => 'Dashboard OSIS',
+        'periksa-kerapihan' => 'Periksa Kerapihan',
+        'riwayat-laporan' => 'Riwayat Laporan',
+    ];
+
+    if (!array_key_exists($osisPage, $osisPageTitles)) {
+        $osisPage = 'dashboard';
+    }
+@endphp
+
+@extends('layouts.osis')
+
+@section('title', 'SIPELTA | ' . $osisPageTitles[$osisPage])
+
+@section('content')
+    @switch($osisPage)
+        @case('periksa-kerapihan')
+            @include('dashboard.osis.periksa-kerapihan')
+            @break
+        @case('riwayat-laporan')
+            @include('dashboard.osis.riwayat-laporan')
+            @break
+        @default
+            @include('dashboard.osis.dashboard')
+    @endswitch
+@endsection

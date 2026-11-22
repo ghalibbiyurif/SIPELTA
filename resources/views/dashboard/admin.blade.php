@@ -21,7 +21,7 @@
                 <span class="badge badge-blue">128</span>
             </div>
             <div class="stat-value">128</div>
-            <div class="stat-meta">Khusus siswa aktif pada periode ini</div>
+            <!-- <div class="stat-meta">Khusus siswa aktif pada periode ini</div> -->
         </article>
 
         <article class="stat-card">
@@ -30,7 +30,7 @@
                 <span class="badge badge-muted">9</span>
             </div>
             <div class="stat-value">9</div>
-            <div class="stat-meta">4 masuk kelas, 5 di luar jam</div>
+            <!-- <div class="stat-meta">4 masuk kelas, 5 di luar jam</div> -->
         </article>
 
         <article class="stat-card">
@@ -39,7 +39,7 @@
                 <span class="badge badge-gold">14</span>
             </div>
             <div class="stat-value">14</div>
-            <div class="stat-meta">3 barang belum diambil</div>
+            <!-- <div class="stat-meta">3 barang belum diambil</div> -->
         </article>
 
         <article class="stat-card">
@@ -48,7 +48,7 @@
                 <span class="badge badge-red">6</span>
             </div>
             <div class="stat-value">6</div>
-            <div class="stat-meta">Laporan belum disetujui</div>
+            <!-- <div class="stat-meta">Laporan belum disetujui</div> -->
         </article>
     </section>
 
