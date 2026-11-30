@@ -65,10 +65,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td>07:15</td><td>Kevin Pratama <small>OSIS Kedisiplinan</small></td><td>Rizki Pratama</td><td>XI IPA 2</td><td>Seragam tidak rapi</td><td><button class="guru-text-button" data-toast="Bukti laporan Rizki Pratama siap ditinjau.">Lihat</button></td></tr>
-                            <tr><td>07:22</td><td>Aulia Rahma <small>OSIS Kedisiplinan</small></td><td>Dimas Aditya</td><td>XI IPS 1</td><td>Tidak memakai dasi</td><td><button class="guru-text-button" data-toast="Bukti laporan Dimas Aditya siap ditinjau.">Lihat</button></td></tr>
-                            <tr><td>07:35</td><td>Siti Rahma <small>OSIS Kedisiplinan</small></td><td>Nadia Putri Lestari</td><td>X-1</td><td>Kaos kaki pendek</td><td><button class="guru-text-button" data-toast="Bukti laporan Nadia Putri Lestari siap ditinjau.">Lihat</button></td></tr>
-                            <tr><td>08:10</td><td>Budi Santoso <small>Guru Piket</small></td><td>Aldi Firmansyah</td><td>X-3</td><td>Barang bawaan</td><td><button class="guru-text-button" data-toast="Bukti laporan Aldi Firmansyah siap ditinjau.">Lihat</button></td></tr>
+                            <tr><td colspan="6">Belum ada laporan yang menunggu verifikasi.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -78,9 +75,15 @@
         <aside class="guru-panel guru-activity-panel">
             <div class="guru-panel-heading"><h2>◷ Aktivitas Saya Hari Ini</h2><span class="guru-live-dot"></span></div>
             <ul class="guru-timeline">
-                <li><time>08:15 WIB</time><strong>Dispensasi</strong><p>Menyetujui dispensasi keterlambatan siswa Ahmad Fauzi.</p></li>
-                <li><time>07:45 WIB</time><strong>Penyitaan</strong><p>Mengamankan 1 vape pod milik siswa kelas XI IPS 3.</p></li>
-                <li><time>07:10 WIB</time><strong>Presensi Piket</strong><p>Membuka pos pengawasan gerbang utama bersama petugas.</p></li>
+                @forelse ($activities ?? [] as $activity)
+                    <li>
+                        <time>{{ \Illuminate\Support\Carbon::parse($activity->action_at)->format('H:i') }}</time>
+                        <strong>{{ ucfirst($activity->action_type) }}</strong>
+                        <p>{{ $activity->actor_name ?? 'Pengguna' }} memproses laporan {{ $activity->student_name }}@if ($activity->notes): {{ $activity->notes }}@endif</p>
+                    </li>
+                @empty
+                    <li><p>Belum ada aktivitas verifikasi yang tercatat.</p></li>
+                @endforelse
             </ul>
             <a class="guru-help-link" href="{{ route('guru.page', 'riwayat-pelanggaran') }}">ⓘ Butuh bantuan tata tertib? Hubungi Koordinator BK</a>
         </aside>

@@ -14,26 +14,17 @@ if (loginForm instanceof HTMLFormElement) {
     const errorMessage = document.querySelector('#login-error');
     const submitButton = document.querySelector('#login-submit') || loginForm.querySelector('button[type="submit"]');
 
-    const roleRoutes = {
-        admin: '/admin',
-        guru: '/guru',
-        osis: '/osis',
-    };
-
     loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
-
-        const selectedRoleInput = loginForm.querySelector('input[name="role"]:checked');
-        const role = selectedRoleInput instanceof HTMLInputElement ? selectedRoleInput.value : 'admin';
 
         if (errorMessage instanceof HTMLElement) {
             errorMessage.hidden = true;
         }
 
-        // If Supabase is not configured (e.g. preview mode), fallback to direct role navigation
         if (!supabase) {
-            if (Object.hasOwn(roleRoutes, role)) {
-                window.location.assign(roleRoutes[role]);
+            if (errorMessage instanceof HTMLElement) {
+                errorMessage.textContent = 'Konfigurasi Supabase belum tersedia. Hubungi administrator sistem.';
+                errorMessage.hidden = false;
             }
             return;
         }
@@ -53,6 +44,10 @@ if (loginForm instanceof HTMLFormElement) {
                 throw error;
             }
 
+            if (!data.session?.access_token) {
+                throw new Error('Login berhasil tetapi sesi tidak terbentuk. Silakan coba lagi.');
+            }
+
             const response = await fetch('/auth/session', {
                 method: 'POST',
                 headers: {
@@ -62,7 +57,6 @@ if (loginForm instanceof HTMLFormElement) {
                 },
                 body: JSON.stringify({
                     access_token: data.session.access_token,
-                    role: role,
                 }),
             });
             const result = await response.json();
@@ -87,15 +81,23 @@ if (loginForm instanceof HTMLFormElement) {
     });
 }
 
-const logoutForm = document.querySelector('#logout-form');
+document.querySelectorAll('[data-logout-form]').forEach((logoutForm) => {
+    if (!(logoutForm instanceof HTMLFormElement)) {
+        return;
+    }
 
-if (logoutForm instanceof HTMLFormElement) {
-    logoutForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        await supabase?.auth.signOut();
-        logoutForm.submit();
+    logoutForm.addEventListener('submit', () => {
+        if (!supabase) {
+            return;
+        }
+
+        void supabase.auth.signOut({ scope: 'local' }).then(({ error }) => {
+            if (error) console.error('Supabase local sign-out failed.', error);
+        }).catch((error) => {
+            console.error('Supabase local sign-out failed.', error);
+        });
     });
-}
+});
 
 const toastRegion = document.querySelector('[data-toast-region]');
 let toastTimeout;
@@ -134,7 +136,7 @@ document.querySelectorAll('[data-feedback-form]').forEach((form) => {
 });
 
 const searchInputs = document.querySelectorAll('[data-table-search]');
-let activeReportStatus = 'Semua';
+let activeReportStatus = document.querySelector('[data-filter-status].active')?.getAttribute('data-filter-status') || 'Semua';
 
 const updateTables = () => {
     const rawTerms = [...searchInputs]
@@ -150,7 +152,8 @@ const updateTables = () => {
         rows.forEach((row) => {
             const textMatch = term === '' || (row.textContent || '').toLowerCase().includes(term);
             const status = row.getAttribute('data-report-status');
-            const statusMatch = activeReportStatus === 'Semua' || status === activeReportStatus;
+            const statusMatch = activeReportStatus.toLowerCase() === 'semua'
+                || status?.toLowerCase() === activeReportStatus.toLowerCase();
             const matches = textMatch && statusMatch;
 
             row.hidden = !matches;
@@ -180,6 +183,8 @@ document.querySelectorAll('[data-filter-status]').forEach((button) => {
         updateTables();
     });
 });
+
+updateTables();
 
 const reportCheckboxes = () => [...document.querySelectorAll('[data-report-select]')]
     .filter((checkbox) => checkbox instanceof HTMLInputElement);

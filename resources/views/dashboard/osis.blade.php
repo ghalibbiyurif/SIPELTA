@@ -11,7 +11,7 @@
         <div>
             <div class="guru-date-line"><span>{{ now()->translatedFormat('l, d F Y') }}</span><span>Tahun Ajaran {{ now()->format('Y') }}/{{ now()->addYear()->format('Y') }}</span></div>
             <h1>Dashboard OSIS</h1>
-            <p>Halo, {{ session('supabase_user.full_name', 'Aulia Rahma') }} · Tim Kedisiplinan Siswa</p>
+            <p>Halo, {{ session('supabase_user.full_name', 'Pengguna') }} · Tim Kedisiplinan Siswa</p>
         </div>
         <span class="osis-online-badge"><i></i> Petugas aktif</span>
     </div>
@@ -31,22 +31,22 @@
         <section class="guru-stat-grid osis-stat-grid">
             <article class="guru-stat-card osis-stat-card">
                 <div class="guru-stat-title">Laporan Saya Bulan Ini <span class="osis-stat-symbol">▤</span></div>
-                <strong>{{ number_format($monthlyCount ?? 24) }} <small>Laporan</small></strong>
+                <strong>{{ number_format($monthlyCount ?? 0) }} <small>Laporan</small></strong>
                 <p class="osis-stat-foot"><span>↗</span> Selama bulan ini</p>
             </article>
             <article class="guru-stat-card osis-stat-card osis-stat-blue">
                 <div class="guru-stat-title">Terverifikasi <span class="osis-stat-symbol">✓</span></div>
-                <strong>{{ number_format($verifiedCount ?? 17) }} <small>Laporan</small></strong>
+                <strong>{{ number_format($verifiedCount ?? 0) }} <small>Laporan</small></strong>
                 <p class="osis-stat-foot">Sudah ditinjau Guru BK</p>
             </article>
             <article class="guru-stat-card osis-stat-card osis-stat-amber">
                 <div class="guru-stat-title">Menunggu Tinjauan <span class="osis-stat-symbol">◷</span></div>
-                <strong>{{ number_format($pendingCount ?? 4) }} <small>Laporan</small></strong>
+                <strong>{{ number_format($pendingCount ?? 0) }} <small>Laporan</small></strong>
                 <p class="osis-stat-foot">Dalam antrean verifikasi</p>
             </article>
             <article class="guru-stat-card osis-stat-card osis-stat-red">
                 <div class="guru-stat-title">Ditolak / Perlu Revisi <span class="osis-stat-symbol">!</span></div>
-                <strong>{{ number_format($rejectedCount ?? 3) }} <small>Laporan</small></strong>
+                <strong>{{ number_format($rejectedCount ?? 0) }} <small>Laporan</small></strong>
                 <p class="osis-stat-foot">Periksa catatan guru</p>
             </article>
         </section>

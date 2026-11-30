@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -119,6 +120,50 @@ class InspectionController extends Controller
             ->with('status', $failedCount > 0
                 ? 'Inspeksi terkirim ke antrean verifikasi Guru Piket/ BK.'
                 : 'Inspeksi tersimpan. Semua kriteria dinyatakan sesuai.');
+    }
+
+    public function update(Request $request, string $inspection): RedirectResponse
+    {
+        $validated = $request->validate([
+            'occurred_at' => ['required', 'date'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'notes' => ['nullable', 'string', 'max:5000'],
+        ]);
+        $inspectedBy = $request->session()->get('supabase_user.id');
+
+        DB::transaction(function () use ($validated, $inspection, $inspectedBy): void {
+            $record = DB::table('student_inspections')
+                ->where('id', $inspection)
+                ->where('inspected_by', $inspectedBy)
+                ->where('status', 'menunggu')
+                ->lockForUpdate()
+                ->first(['id']);
+
+            if (! $record) {
+                throw ValidationException::withMessages([
+                    'inspection' => 'Inspeksi tidak ditemukan, bukan milik akun ini, atau sudah ditinjau.',
+                ]);
+            }
+
+            DB::table('student_inspections')->where('id', $record->id)->update([
+                'occurred_at' => $validated['occurred_at'],
+                'location' => $validated['location'] ?? null,
+                'notes' => $validated['notes'] ?? null,
+                'updated_at' => now(),
+            ]);
+
+            DB::table('violation_reports')
+                ->where('inspection_id', $record->id)
+                ->where('status', 'menunggu')
+                ->update([
+                    'occurred_at' => $validated['occurred_at'],
+                    'description' => $validated['notes'] ?? null,
+                    'updated_at' => now(),
+                ]);
+        });
+
+        return redirect()->route('osis.dashboard', ['page' => 'periksa-kerapihan'])
+            ->with('status', 'Waktu, lokasi, dan catatan inspeksi berhasil diperbarui.');
     }
 
     public function evidence(string $evidence): StreamedResponse

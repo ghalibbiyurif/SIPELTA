@@ -1,64 +1,82 @@
 <div class="guru-page-heading guru-heading-compact">
-    <div><span class="guru-kicker">TIM OSIS KEDISIPLINAN · GERBANG BARAT</span><h1>Periksa Kerapihan Siswa</h1><p>Catat hasil pemeriksaan atribut dan kerapihan siswa sesuai tata tertib sekolah.</p></div>
+    <div><span class="guru-kicker">TIM OSIS KEDISIPLINAN · PEMERIKSAAN LAPANGAN</span><h1>Periksa Kerapihan Siswa</h1><p>Catat hasil pemeriksaan atribut dan kirim temuan ke Guru BK untuk diverifikasi.</p></div>
     <span class="guru-soft-badge">▣ Pemeriksaan lapangan</span>
 </div>
 
 <section class="guru-stat-grid guru-stat-grid-three osis-inspection-stats">
-    <article class="guru-stat-card"><div class="guru-stat-title">Sudah Diperiksa <span>✓</span></div><strong>18 <small>Siswa</small></strong></article>
-    <article class="guru-stat-card guru-stat-warning"><div class="guru-stat-title">Temuan Hari Ini <span>!</span></div><strong>7 <small>Temuan</small></strong></article>
-    <article class="guru-stat-card"><div class="guru-stat-title">Menunggu Tinjauan <span>◷</span></div><strong>4 <small>Laporan</small></strong></article>
+    <article class="guru-stat-card"><div class="guru-stat-title">Sudah Diperiksa Hari Ini</div><strong>{{ number_format($todayCount ?? 0) }} <small>Siswa</small></strong></article>
+    <article class="guru-stat-card guru-stat-warning"><div class="guru-stat-title">Temuan Hari Ini</div><strong>{{ number_format($todayFindings ?? 0) }} <small>Temuan</small></strong></article>
+    <article class="guru-stat-card"><div class="guru-stat-title">Menunggu Tinjauan</div><strong>{{ number_format($pendingCount ?? 0) }} <small>Laporan</small></strong></article>
 </section>
 
-<div class="osis-inspection-layout">
-    <section class="guru-panel">
-        <div class="guru-panel-heading">
-            <div><h2>Daftar Pemeriksaan</h2><p>Pilih siswa dari daftar pemeriksaan hari ini.</p></div>
-            <span class="guru-count-badge">18 siswa</span>
-        </div>
-        <div class="osis-inspection-toolbar">
-            <label class="guru-inline-search">⌕ <input type="search" placeholder="Cari nama atau NIS siswa..." data-table-search></label>
-            <select aria-label="Filter kelas"><option>Semua Kelas</option><option>X-1</option><option>X-4</option><option>XI IPA 2</option><option>XII IPS 1</option></select>
-        </div>
-        <div class="guru-table-wrap">
-            <table class="guru-table" data-filter-table>
-                <thead><tr><th>Nama Siswa</th><th>Kelas</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr></thead>
-                <tbody>
-                    <tr><td><strong>Nadia Putri Lestari</strong><small>NIS: 242510043</small></td><td>X-1</td><td>07:35</td><td><span class="guru-status guru-status-warn">Temuan</span></td><td><a class="guru-text-button" href="#form-pemeriksaan">Periksa</a></td></tr>
-                    <tr><td><strong>Dimas Aditya</strong><small>NIS: 222310088</small></td><td>XII IPS 1</td><td>07:22</td><td><span class="guru-status guru-status-success">Sesuai</span></td><td><a class="guru-text-button" href="#form-pemeriksaan">Lihat</a></td></tr>
-                    <tr><td><strong>Rizki Pratama</strong><small>NIS: 232410115</small></td><td>XI IPA 2</td><td>07:18</td><td><span class="guru-status guru-status-warn">Temuan</span></td><td><a class="guru-text-button" href="#form-pemeriksaan">Periksa</a></td></tr>
-                    <tr><td><strong>Fajar Nugraha</strong><small>NIS: 242510079</small></td><td>X-4</td><td>07:10</td><td><span class="guru-status guru-status-success">Sesuai</span></td><td><a class="guru-text-button" href="#form-pemeriksaan">Lihat</a></td></tr>
-                    <tr><td><strong>Bagas Setiawan</strong><small>NIS: 232410208</small></td><td>XI IPA 4</td><td>07:05</td><td><span class="guru-status guru-status-pending">Belum diperiksa</span></td><td><a class="guru-text-button" href="#form-pemeriksaan">Periksa</a></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="guru-pagination"><span>Menampilkan 5 dari 18 siswa</span><div><button disabled aria-label="Halaman sebelumnya">‹</button><button class="active">1</button><button>2</button><button>3</button><button aria-label="Halaman berikutnya">›</button></div></div>
-    </section>
-
-    <aside class="guru-panel osis-student-detail">
-        <div class="guru-panel-heading"><div><h2>Detail Siswa Terpilih</h2><p>Contoh data pemeriksaan aktif</p></div><span class="guru-live-dot"></span></div>
-        <div class="guru-student-preview osis-student-preview">
-            <span class="guru-student-avatar">NP</span>
-            <div><strong>Nadia Putri Lestari <span class="guru-class-tag">X-1</span></strong><small>NIS: 242510043 · Perempuan</small></div>
-        </div>
-        <div class="osis-student-info"><span>Waktu pemeriksaan</span><strong>11 Maret 2026 · 07:35 WIB</strong><span>Lokasi</span><strong>Gerbang Barat</strong></div>
-        <div class="osis-evidence-preview"><div class="osis-evidence-placeholder"><span>▧</span><strong>Pratinjau bukti pemeriksaan</strong><small>Foto akan tampil setelah diunggah</small></div><div class="osis-evidence-caption">Lampiran foto kondisi seragam siswa</div></div>
-        <div class="guru-info-callout">ⓘ Pastikan foto memperlihatkan temuan dengan jelas dan tetap menjaga privasi siswa.</div>
-    </aside>
-</div>
-
 <section class="guru-panel osis-check-form-panel" id="form-pemeriksaan">
-    <div class="guru-panel-heading"><div><h2>Formulir Hasil Pemeriksaan Kerapihan</h2><p>Lengkapi kondisi setiap atribut sebelum mengirim laporan kepada Guru BK.</p></div><span class="osis-form-code">FORM-OSIS-KR-01</span></div>
-    <form class="guru-form" data-feedback-form data-success="Simulasi: hasil pemeriksaan sudah disiapkan. Data belum tersimpan karena formulir belum terhubung ke database.">
-        <div class="osis-check-grid">
-            <fieldset class="osis-check-item"><legend>01 · Seragam sekolah</legend><p>Baju dimasukkan, bersih, dan sesuai ketentuan.</p><label><input type="radio" name="uniform" value="Sesuai" checked> <span>Sesuai</span></label><label><input type="radio" name="uniform" value="Tidak sesuai"> <span>Tidak sesuai</span></label></fieldset>
-            <fieldset class="osis-check-item"><legend>02 · Atribut sekolah</legend><p>Dasi, badge, ikat pinggang, dan identitas.</p><label><input type="radio" name="attribute" value="Sesuai" checked> <span>Sesuai</span></label><label><input type="radio" name="attribute" value="Tidak sesuai"> <span>Tidak sesuai</span></label></fieldset>
-            <fieldset class="osis-check-item"><legend>03 · Rambut dan penampilan</legend><p>Rambut dan penampilan sesuai aturan sekolah.</p><label><input type="radio" name="hair" value="Sesuai" checked> <span>Sesuai</span></label><label><input type="radio" name="hair" value="Tidak sesuai"> <span>Tidak sesuai</span></label></fieldset>
-            <fieldset class="osis-check-item"><legend>04 · Sepatu dan kaos kaki</legend><p>Warna, model, dan panjang sesuai ketentuan.</p><label><input type="radio" name="shoes" value="Sesuai" checked> <span>Sesuai</span></label><label><input type="radio" name="shoes" value="Tidak sesuai"> <span>Tidak sesuai</span></label></fieldset>
+    <div class="guru-panel-heading"><div><h2>Formulir Hasil Pemeriksaan Kerapihan</h2><p>Lengkapi identitas dan kondisi setiap atribut. Data disimpan sebagai inspeksi.</p></div></div>
+    <form method="POST" action="{{ route('inspections.store') }}" class="guru-form" enctype="multipart/form-data">
+        @csrf
+        <div class="guru-form-grid">
+            <div class="guru-form-full"><label for="inspection-student">Siswa</label><select id="inspection-student" name="student_id" required><option value="">Pilih siswa</option>@foreach ($students as $student)<option value="{{ $student->id }}" @selected(old('student_id') == $student->id)>{{ $student->full_name }} — {{ $student->nis }}</option>@endforeach</select></div>
+            <div class="guru-form-full"><label for="inspection-category">Kategori poin untuk setiap temuan</label><select id="inspection-category" name="category_id" required><option value="">Pilih kategori</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }} ({{ $category->points }} poin per temuan)</option>@endforeach</select></div>
+            <div><label for="inspection-time">Waktu pemeriksaan</label><input id="inspection-time" name="occurred_at" type="datetime-local" value="{{ old('occurred_at', now()->format('Y-m-d\TH:i')) }}" required></div>
+            <div><label for="inspection-location">Lokasi</label><input id="inspection-location" name="location" value="{{ old('location') }}" maxlength="255" placeholder="Contoh: Gerbang Barat"></div>
         </div>
+        <fieldset class="osis-check-grid">
+            <legend>Checklist kerapihan &amp; atribut</legend>
+            @foreach ($checklist as $key => $label)
+                <div class="osis-check-item">
+                    <strong>{{ $label }}</strong>
+                    <label><input type="radio" name="findings[{{ $key }}]" value="sesuai" @checked(old("findings.{$key}", 'sesuai') === 'sesuai') required> <span>Sesuai</span></label>
+                    <label><input type="radio" name="findings[{{ $key }}]" value="tidak_sesuai" @checked(old("findings.{$key}") === 'tidak_sesuai')> <span>Tidak sesuai</span></label>
+                    <input name="finding_notes[{{ $key }}]" value="{{ old("finding_notes.{$key}") }}" maxlength="1000" placeholder="Catatan temuan (opsional)">
+                </div>
+            @endforeach
+        </fieldset>
         <div class="osis-form-bottom">
-            <div class="osis-upload-field"><label for="osis-evidence">Lampiran bukti foto <small>(opsional)</small></label><input id="osis-evidence" type="file" accept="image/*"><small>Format JPG atau PNG. Unggah foto yang relevan dengan temuan.</small></div>
-            <div class="osis-notes-field"><label for="osis-notes">Catatan pemeriksaan</label><textarea id="osis-notes" rows="3" placeholder="Contoh: Siswa tidak menggunakan dasi saat pemeriksaan di gerbang..."></textarea></div>
+            <div class="osis-upload-field"><label for="osis-evidence">Lampiran bukti foto <small>(opsional, maksimal 3 foto; JPG, PNG, WebP maks. 5 MB/foto)</small></label><input id="osis-evidence" name="evidence[]" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" multiple></div>
+            <div class="osis-notes-field"><label for="osis-notes">Catatan pemeriksaan</label><textarea id="osis-notes" name="notes" rows="3" maxlength="5000" placeholder="Catatan faktual pemeriksaan...">{{ old('notes') }}</textarea></div>
         </div>
-        <div class="guru-form-actions"><button class="guru-button guru-button-light" type="reset">Reset Formulir</button><button class="guru-button guru-button-primary" type="submit">▣ Kirim Hasil Pemeriksaan</button></div>
+        <div class="guru-form-actions"><button class="guru-button guru-button-light" type="reset">Reset Formulir</button><button class="guru-button guru-button-primary" type="submit" @disabled($students->isEmpty() || $categories->isEmpty())>▣ Kirim Hasil Pemeriksaan</button></div>
     </form>
+</section>
+
+<section class="guru-panel guru-table-panel" style="margin-top:24px">
+    <div class="guru-panel-heading"><div><h2>Riwayat Pemeriksaan Saya</h2><p>Inspeksi yang dikirim dari akun ini.</p></div><span class="guru-count-badge">{{ $inspections->count() }}</span></div>
+    <div class="guru-table-wrap">
+        <table class="guru-table" data-filter-table>
+            <thead><tr><th>Waktu &amp; Lokasi</th><th>Siswa</th><th>Temuan</th><th>Bukti</th><th>Status</th><th>Poin</th><th>Aksi</th></tr></thead>
+            <tbody>
+                @forelse ($inspections as $inspection)
+                    @php($inspectionFindings = $findings->get($inspection->id, collect()))
+                    @php($inspectionEvidence = $evidence->get($inspection->id, collect()))
+                    <tr>
+                        <td>{{ \Illuminate\Support\Carbon::parse($inspection->occurred_at)->format('d M Y H:i') }}<small>{{ $inspection->location ?: 'Lokasi tidak dicatat' }}</small></td>
+                        <td><strong>{{ $inspection->student_name }}</strong><small>{{ $inspection->class_name ?? '—' }} · NIS {{ $inspection->nis }}</small></td>
+                        <td>@forelse ($inspectionFindings->where('is_compliant', false) as $finding)<span class="finding-chip">{{ $finding->criterion_label }}</span>@empty<span>Semua kriteria sesuai</span>@endforelse</td>
+                        <td>@forelse ($inspectionEvidence as $photo)<a class="evidence-link" href="{{ route('inspection-evidence.show', $photo->id) }}" target="_blank" rel="noopener">{{ $photo->original_name }}</a>@empty—@endforelse</td>
+                        <td><span class="guru-status {{ $inspection->status === 'terverifikasi' ? 'guru-status-success' : ($inspection->status === 'menunggu' ? 'guru-status-warn' : 'guru-status-danger') }}">{{ ucfirst($inspection->status) }}</span></td>
+                        <td>{{ number_format($inspection->points_awarded ?? 0) }}</td>
+                        <td>
+                            @if ($inspection->status === 'menunggu')
+                                <details><summary class="guru-text-button">Ubah</summary>
+                                    <form method="POST" action="{{ route('inspections.update', $inspection->id) }}" class="guru-inline-edit-form">
+                                        @csrf @method('PUT')
+                                        <label for="inspection-time-{{ $inspection->id }}">Waktu</label><input id="inspection-time-{{ $inspection->id }}" name="occurred_at" type="datetime-local" value="{{ \Illuminate\Support\Carbon::parse($inspection->occurred_at)->format('Y-m-d\TH:i') }}" required>
+                                        <label for="inspection-location-{{ $inspection->id }}">Lokasi</label><input id="inspection-location-{{ $inspection->id }}" name="location" value="{{ $inspection->location }}" maxlength="255">
+                                        <label for="inspection-notes-{{ $inspection->id }}">Catatan</label><textarea id="inspection-notes-{{ $inspection->id }}" name="notes" rows="2" maxlength="5000">{{ $inspection->notes }}</textarea>
+                                        <button class="guru-button guru-button-primary" type="submit">Simpan perubahan</button>
+                                    </form>
+                                </details>
+                            @else
+                                <span>—</span>
+                            @endif
+                        </td>
+                    </tr>
+                    @if ($inspection->notes || $inspectionFindings->contains(fn ($finding) => filled($finding->details)))
+                        <tr class="inspection-notes-row"><td colspan="7">@if ($inspection->notes)<strong>Catatan:</strong> {{ $inspection->notes }} @endif @foreach ($inspectionFindings->where('is_compliant', false) as $finding) @if ($finding->details)<span>{{ $finding->criterion_label }}: {{ $finding->details }}</span>@endif @endforeach</td></tr>
+                    @endif
+                @empty
+                    <tr><td colspan="7">Belum ada riwayat pemeriksaan untuk akun ini.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </section>

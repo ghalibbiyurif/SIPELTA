@@ -416,8 +416,6 @@ button {
     gap: 8px;
 }
 
-.pill-group button {
-
 .role-option input {
     position: absolute;
     width: 1px;
@@ -469,6 +467,7 @@ button {
     margin: 0;
     color: #a23848;
     font-size: 0.85rem;
+}
 
 .role-option input:checked + span {
     border-color: #1a4b9d;
@@ -2692,5 +2691,2788 @@ tbody td {
     .checklist-row,
     .form-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+.login-body {
+    min-height: 100vh;
+    background: #f3f6fb;
+}
+
+.login-body .login-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+    background: #fff;
+}
+
+.login-body .brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    overflow: hidden;
+    padding: clamp(32px, 5vw, 72px);
+    color: #fff;
+    background: linear-gradient(145deg, #102d68 0%, #17458d 58%, #2366ad 100%);
+}
+
+.login-body .brand-panel::before,
+.login-body .brand-panel::after {
+    position: absolute;
+    z-index: 0;
+    width: 440px;
+    height: 440px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.login-body .brand-panel::before {
+    top: -220px;
+    right: -170px;
+}
+
+.login-body .brand-panel::after {
+    right: -260px;
+    bottom: -310px;
+    width: 620px;
+    height: 620px;
+}
+
+.login-body .brand-header,
+.login-body .brand-content,
+.login-body .brand-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.login-body .brand-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.login-body .brand-badge {
+    display: grid;
+    min-width: 58px;
+    min-height: 58px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.13);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.login-body .brand-inst {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.login-body .brand-kicker {
+    color: #4a88e6;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.login-body .brand-kicker {
+    color: #a9cdfd;
+}
+
+.login-body .brand-content h1 {
+    max-width: 700px;
+    margin: 18px 0 16px;
+    color: #fff;
+    font-size: clamp(4rem, 6vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+}
+
+.login-body .brand-content > p {
+    max-width: 580px;
+    margin: 0;
+    color: rgba(240, 246, 255, 0.8);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.login-body .feature-list {
+    display: grid;
+    gap: 12px;
+    max-width: 620px;
+    margin-top: 32px;
+}
+
+.login-body .feature-item {
+    display: block;
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.075);
+}
+
+.login-body .feature-item > span {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.login-body .feature-item small {
+    color: rgba(240, 246, 255, 0.72);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.login-body .brand-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.login-body .brand-stat span,
+.login-body .brand-stat strong {
+    display: block;
+}
+
+.login-body .brand-stat span {
+    margin-bottom: 6px;
+    color: rgba(240, 246, 255, 0.62);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.login-body .brand-stat strong {
+    color: #fff;
+    font-size: 0.82rem;
+}
+
+.login-body .form-panel {
+    display: grid;
+    max-width: none;
+    place-items: center;
+    padding: clamp(28px, 5vw, 72px);
+    background: #fff;
+}
+
+.login-body .form-content {
+    width: min(100%, 560px);
+}
+
+.login-body .form-content h2 {
+    margin: 0;
+    color: #172a4a;
+    font-size: clamp(1.8rem, 2.4vw, 2.35rem);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+
+.login-body .form-content > p {
+    margin: 12px 0 30px;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.login-body .login-form {
+    display: grid;
+    gap: 18px;
+}
+
+.login-body .login-field {
+    display: grid;
+    gap: 8px;
+}
+
+.login-body .login-field > label {
+    color: #273853;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.login-body .field {
+    height: 52px;
+    gap: 12px;
+    padding: 0 15px;
+    border-color: #dce5f1;
+    border-radius: 11px;
+    background: #fbfcfe;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.login-body .field:focus-within {
+    border-color: #3974c6;
+    box-shadow: 0 0 0 3px rgba(57, 116, 198, 0.12);
+}
+
+.login-body .field-icon {
+    display: grid;
+    width: 20px;
+    place-items: center;
+    color: #8593a8;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.login-body .field input {
+    height: 100%;
+    font-size: 0.9rem;
+}
+
+.login-body .field input::placeholder {
+    color: #a0aaba;
+}
+
+.login-body .login-error:not([hidden]) {
+    padding: 11px 13px;
+    border: 1px solid #f4c8ce;
+    border-radius: 9px;
+    background: #fff2f3;
+    line-height: 1.5;
+}
+
+.login-body .primary-btn {
+    min-height: 52px;
+    margin-top: 2px;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #16417f 0%, #2363af 100%);
+    box-shadow: 0 8px 18px rgba(31, 83, 153, 0.2);
+    transition: filter 150ms ease, transform 150ms ease;
+}
+
+.login-body .primary-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.login-body .primary-btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.login-body .info-box {
+    margin-top: 22px;
+    padding: 13px 14px;
+    border-color: #e3ebf6;
+    background: #f6f9fd;
+    font-size: 0.76rem;
+}
+
+.login-body .info-box p {
+    margin: 0;
+}
+
+.login-body .role-availability {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.login-body .role-availability > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.login-body .role-availability strong {
+    padding: 6px 12px;
+    border: 1px solid #dfe7f4;
+    border-radius: 8px;
+    background: #f7f9fd;
+    color: #284675;
+    font-size: 0.75rem;
+}
+
+.login-body .contact-row {
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 17px;
+    font-size: 0.76rem;
+}
+
+.login-body .contact-row a {
+    color: #245da5;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .login-body .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-body .brand-panel {
+        min-height: auto;
+        gap: 36px;
+        padding: 32px clamp(24px, 7vw, 56px);
+    }
+
+    .login-body .brand-content h1 {
+        max-width: 600px;
+    }
+
+    .login-body .feature-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .login-body .brand-footer {
+        padding-top: 18px;
+    }
+
+    .login-body .form-panel {
+        padding: 44px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-body .brand-panel {
+        gap: 28px;
+        padding-top: 24px;
+        padding-bottom: 26px;
+    }
+
+    .login-body .brand-badge {
+        min-width: 48px;
+        min-height: 48px;
+        border-radius: 14px;
+    }
+
+    .login-body .brand-inst {
+        font-size: 0.68rem;
+    }
+
+    .login-body .brand-content h1 {
+        font-size: 3rem;
+    }
+
+    .login-body .brand-content > p {
+        font-size: 0.88rem;
+    }
+
+    .login-body .feature-list {
+        grid-template-columns: 1fr;
+        margin-top: 22px;
+    }
+
+    .login-body .feature-item {
+        padding: 13px 15px;
+    }
+
+    .login-body .brand-footer {
+        gap: 22px;
+    }
+
+    .login-body .form-panel {
+        padding: 36px 22px;
+    }
+
+    .login-body .role-availability {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.guru-app {
+    background: #f7f8fc;
+    color: #17243d;
+}
+
+.guru-app .guru-shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.guru-app .guru-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    min-height: 640px;
+    flex-direction: column;
+    padding: 18px 16px;
+    background: #203f8a;
+    color: #fff;
+}
+
+.guru-app .brand-box {
+    gap: 12px;
+    padding: 8px 6px 20px;
+    margin: 0 0 12px;
+    color: #fff;
+}
+
+.guru-app .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 1.15rem;
+}
+
+.guru-app .brand-name {
+    color: #fff;
+    font-size: 1.18rem;
+}
+
+.guru-app .brand-sub {
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.guru-app .guru-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.guru-app .guru-nav .nav-label {
+    padding: 12px 10px 6px;
+    color: rgba(226, 236, 255, 0.76);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.guru-app .guru-nav-item {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-left: 3px solid transparent;
+    border-radius: 9px;
+    color: rgba(244, 247, 255, 0.82);
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+.guru-app .guru-nav-item:hover,
+.guru-app .guru-nav-item.active {
+    border-left-color: #f5b84b;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.guru-app .guru-nav-item .nav-icon {
+    width: 22px;
+    color: #dce8ff;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.guru-app .guru-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.guru-app .guru-sidebar-user:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.guru-app .guru-sidebar-identity {
+    display: grid;
+    flex: 1;
+    gap: 3px;
+    min-width: 0;
+}
+
+.guru-app .guru-sidebar-identity strong {
+    overflow: hidden;
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.guru-app .guru-sidebar-identity small {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+}
+
+.guru-app .guru-profile-avatar,
+.guru-app .guru-sidebar-user .user-avatar {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border: 1px solid #d5e2ff;
+    border-radius: 50%;
+    background: #e8efff;
+    color: #173c85;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.guru-app .guru-workspace {
+    display: flex;
+    min-width: 0;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.guru-app .guru-topbar {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 28px;
+    border-bottom: 1px solid #e8ecf5;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.guru-app .guru-breadcrumb {
+    display: flex;
+    min-width: 180px;
+    align-items: center;
+    gap: 9px;
+    color: #717d91;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.guru-app .guru-breadcrumb strong {
+    color: #1b2b4a;
+}
+
+.guru-app .guru-global-search {
+    display: flex;
+    width: min(100%, 360px);
+    min-width: 180px;
+    height: 42px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid #e1e7f2;
+    border-radius: 9px;
+    background: #f5f7fc;
+    color: #68768e;
+}
+
+.guru-app .guru-global-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #243650;
+    font-size: 0.78rem;
+}
+
+.guru-app .guru-icon-button {
+    position: relative;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    margin-left: auto;
+    border: 1px solid #e5eaf4;
+    border-radius: 10px;
+    background: #fff;
+    color: #234987;
+}
+
+.guru-app .guru-icon-button i {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e34f59;
+}
+
+.guru-app .guru-profile {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.guru-app .guru-profile strong {
+    overflow: hidden;
+    color: #263650;
+    font-size: 0.76rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.guru-app .guru-profile small {
+    color: #2456a1;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.guru-app .guru-content {
+    width: 100%;
+    max-width: 1680px;
+    flex: 1;
+    margin: 0 auto;
+    padding: 26px 28px 30px;
+}
+
+.guru-app .guru-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 28px;
+    background: #eef2ff;
+    color: #64718a;
+    font-size: 0.7rem;
+}
+
+.guru-app h1,
+.guru-app h2,
+.guru-app h3,
+.guru-app p {
+    overflow-wrap: anywhere;
+}
+
+.guru-app .guru-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.guru-app .guru-page-heading h1 {
+    margin: 8px 0 5px;
+    color: #122a5b;
+    font-size: clamp(1.7rem, 2.3vw, 2.35rem);
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+}
+
+.guru-app .guru-page-heading p {
+    max-width: 760px;
+    margin: 0;
+    color: #5d6b82;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.guru-app .guru-heading-compact {
+    align-items: flex-end;
+}
+
+.guru-app .guru-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.guru-app .guru-date-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #61708a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.guru-app .guru-date-line span:first-child,
+.guru-app .guru-kicker {
+    color: #245aa7;
+}
+
+.guru-app .guru-kicker {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+}
+
+.guru-app .guru-duty-card {
+    display: flex;
+    min-width: 380px;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 15px;
+    border: 1px solid #e4e9f3;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(27, 47, 86, 0.04);
+}
+
+.guru-app .guru-duty-card > div {
+    display: grid;
+    gap: 4px;
+}
+
+.guru-app .guru-duty-card small {
+    color: #7a879b;
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.guru-app .guru-duty-card strong {
+    color: #263650;
+    font-size: 0.73rem;
+}
+
+.guru-app .guru-icon-tile {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: #edf2ff;
+    color: #1d4d9d;
+    font-size: 1.1rem;
+}
+
+.guru-app .guru-soft-badge,
+.guru-app .guru-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 10px;
+    border: 1px solid #dce5f5;
+    border-radius: 999px;
+    background: #eef3ff;
+    color: #294d88;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.guru-app .guru-stat-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.guru-app .guru-stat-card,
+.guru-app .guru-panel,
+.guru-app .guru-action-card {
+    min-width: 0;
+    border: 1px solid #e7ebf3;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(30, 48, 83, 0.045);
+}
+
+.guru-app .guru-stat-card {
+    padding: 17px 18px;
+}
+
+.guru-app .guru-stat-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #68758a;
+    font-size: 0.73rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-stat-title > span {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf2ff;
+    color: #1d55aa;
+}
+
+.guru-app .guru-stat-card > strong {
+    display: block;
+    margin-top: 12px;
+    color: #14213a;
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.guru-app .guru-stat-card > strong small {
+    color: #68758a;
+    font-size: 0.77rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.guru-app .guru-stat-card > p {
+    margin: 9px 0 0;
+    color: #718097;
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.guru-app .guru-stat-warning,
+.guru-app .guru-stat-amber {
+    border-color: #f1dfbf;
+    background: linear-gradient(145deg, #fffdfa, #fff7ec);
+}
+
+.guru-app .guru-stat-warning .guru-stat-title > span,
+.guru-app .guru-stat-amber .guru-stat-title > span {
+    background: #ffebcf;
+    color: #9a5700;
+}
+
+.guru-app .guru-stat-blue .guru-stat-title > span {
+    background: #e4edff;
+    color: #1b5bbb;
+}
+
+.guru-app .guru-stat-red .guru-stat-title > span {
+    background: #ffe6e6;
+    color: #b8202f;
+}
+
+.guru-app .guru-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 22px 0 12px;
+}
+
+.guru-app .guru-section-heading h2 {
+    margin: 0;
+    color: #172b50;
+    font-size: 1.1rem;
+}
+
+.guru-app .guru-section-heading > span {
+    color: #778398;
+    font-size: 0.72rem;
+}
+
+.guru-app .guru-action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.guru-app .guru-action-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-content: start;
+    column-gap: 13px;
+    padding: 19px;
+    color: inherit;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.guru-app .guru-action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(30, 48, 83, 0.09);
+}
+
+.guru-app .guru-action-card .guru-icon-tile {
+    grid-row: span 3;
+}
+
+.guru-app .guru-action-card h3 {
+    margin: 2px 0 7px;
+    color: #172b50;
+    font-size: 0.95rem;
+}
+
+.guru-app .guru-action-card p {
+    margin: 0;
+    color: #69778c;
+    font-size: 0.76rem;
+    line-height: 1.55;
+}
+
+.guru-app .guru-action-card > strong {
+    margin-top: 16px;
+    color: #174b9b;
+    font-size: 0.76rem;
+}
+
+.guru-app .guru-action-alert {
+    border-color: #f1dfbf;
+    background: linear-gradient(145deg, #fff, #fff8ed);
+}
+
+.guru-app .guru-action-alert .guru-icon-tile {
+    background: #ffedcf;
+    color: #9a5700;
+}
+
+.guru-app .guru-dashboard-columns,
+.guru-app .guru-record-layout,
+.guru-app .guru-review-layout,
+.guru-app .osis-inspection-layout,
+.guru-app .osis-history-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(280px, 0.9fr);
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.guru-app .guru-panel {
+    padding: 19px;
+}
+
+.guru-app .guru-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.guru-app .guru-panel-heading h2 {
+    margin: 0;
+    color: #182b4d;
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+}
+
+.guru-app .guru-panel-heading p {
+    margin: 5px 0 0;
+    color: #758197;
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+.guru-app .guru-dashboard-columns > .guru-panel,
+.guru-app .guru-record-layout > .guru-panel,
+.guru-app .guru-review-layout > .guru-panel,
+.guru-app .osis-inspection-layout > .guru-panel,
+.guru-app .osis-history-layout > .guru-panel {
+    min-width: 0;
+}
+
+.guru-app .guru-activity-panel {
+    height: 100%;
+}
+
+.guru-app .guru-live-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    background: #2871d2;
+    box-shadow: 0 0 0 4px #e9f1ff;
+}
+
+.guru-app .guru-timeline {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 4px 0 4px 17px;
+    border-left: 2px solid #e6ecf7;
+    list-style: none;
+}
+
+.guru-app .guru-timeline li {
+    position: relative;
+}
+
+.guru-app .guru-timeline li::before {
+    position: absolute;
+    top: 4px;
+    left: -23px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #2867bd;
+    box-shadow: 0 0 0 1px #b8c9e6;
+    content: "";
+}
+
+.guru-app .guru-timeline time,
+.guru-app .guru-timeline strong {
+    display: inline-block;
+    margin-right: 6px;
+    color: #293a57;
+    font-size: 0.72rem;
+}
+
+.guru-app .guru-timeline time {
+    color: #2457a4;
+    font-weight: 700;
+}
+
+.guru-app .guru-timeline p {
+    margin: 5px 0 0;
+    color: #6f7b90;
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.guru-app .guru-panel-link,
+.guru-app .guru-help-link {
+    display: block;
+    margin-top: 16px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    background: #f0f4ff;
+    color: #244e90;
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+.guru-app .guru-panel-link {
+    background: transparent;
+    font-weight: 700;
+}
+
+.guru-app .guru-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e9edf5;
+    border-radius: 11px;
+}
+
+.guru-app .guru-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #334159;
+    font-size: 0.73rem;
+    text-align: left;
+}
+
+.guru-app .guru-table th {
+    padding: 12px 11px;
+    background: #f0f3ff;
+    color: #44516a;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.guru-app .guru-table td {
+    padding: 12px 11px;
+    border-top: 1px solid #edf0f6;
+    vertical-align: middle;
+}
+
+.guru-app .guru-table tbody tr:nth-child(even) {
+    background: #fbfcff;
+}
+
+.guru-app .guru-table td strong,
+.guru-app .guru-table td small {
+    display: block;
+}
+
+.guru-app .guru-table td small {
+    margin-top: 4px;
+    color: #7c8799;
+    font-size: 0.66rem;
+}
+
+.guru-app .guru-status,
+.guru-app .guru-pill,
+.guru-app .guru-point-badge,
+.guru-app .guru-class-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #edf2ff;
+    color: #254c90;
+    font-size: 0.65rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.guru-app .guru-status-success {
+    background: #e2f6ec;
+    color: #167447;
+}
+
+.guru-app .guru-status-warn,
+.guru-app .guru-pill-warn {
+    background: #fff0d6;
+    color: #9a5a08;
+}
+
+.guru-app .guru-status-danger {
+    background: #ffe7e8;
+    color: #af2933;
+}
+
+.guru-app .guru-status-pending {
+    background: #e9efff;
+    color: #425a8a;
+}
+
+.guru-app .guru-text-button {
+    border: 0;
+    background: transparent;
+    color: #2058a4;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-button {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.guru-app .guru-button:hover {
+    transform: translateY(-1px);
+}
+
+.guru-app .guru-button-primary {
+    background: #123d86;
+    color: #fff;
+}
+
+.guru-app .guru-button-primary:hover {
+    background: #1a55aa;
+}
+
+.guru-app .guru-button-light {
+    border-color: #dfe6f2;
+    background: #fff;
+    color: #28436e;
+}
+
+.guru-app .guru-button-danger {
+    background: #b82f3b;
+    color: #fff;
+}
+
+.guru-app .guru-form {
+    display: grid;
+    gap: 15px;
+}
+
+.guru-app .guru-form label,
+.guru-app .guru-field-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #34425a;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.guru-app .guru-form select,
+.guru-app .guru-form textarea,
+.guru-app .guru-review-body textarea,
+.guru-app .guru-choice-field,
+.guru-app .guru-filter-grid select,
+.guru-app .guru-filter-grid input,
+.guru-app .guru-filter-panel select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 11px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #263650;
+    font-size: 0.77rem;
+}
+
+.guru-app .guru-form textarea,
+.guru-app .guru-review-body textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.guru-app .guru-form input:focus,
+.guru-app .guru-form select:focus,
+.guru-app .guru-form textarea:focus,
+.guru-app .guru-review-body textarea:focus {
+    border-color: #3b76c3;
+    outline: 3px solid rgba(59, 118, 195, 0.13);
+}
+
+.guru-app .guru-form-grid,
+.guru-app .guru-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.guru-app .guru-form-full {
+    grid-column: 1 / -1;
+}
+
+.guru-app .guru-form-section {
+    display: grid;
+    gap: 11px;
+    padding: 16px;
+    border: 1px solid #e5eaf3;
+    border-radius: 11px;
+}
+
+.guru-app .guru-form-section legend {
+    padding: 0 7px;
+    color: #1e427e;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.guru-app .guru-choice-field {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+}
+
+.guru-app .guru-choice-field legend {
+    padding: 0 5px;
+    color: #334159;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-choice-field label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.guru-app .guru-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 5px;
+}
+
+.guru-app .guru-points-callout,
+.guru-app .guru-info-callout,
+.guru-app .guru-attention {
+    display: grid;
+    gap: 5px;
+    padding: 13px 14px;
+    border: 1px solid #dfe8fb;
+    border-radius: 10px;
+    background: #f2f6ff;
+    color: #35527c;
+    font-size: 0.73rem;
+    line-height: 1.45;
+}
+
+.guru-app .guru-points-callout strong {
+    color: #183f83;
+}
+
+.guru-app .guru-student-preview {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f4f6fd;
+}
+
+.guru-app .guru-student-preview > div {
+    display: grid;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+}
+
+.guru-app .guru-student-preview strong {
+    color: #253652;
+    font-size: 0.78rem;
+}
+
+.guru-app .guru-student-preview small {
+    color: #758197;
+    font-size: 0.66rem;
+}
+
+.guru-app .guru-student-avatar {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dce7ff;
+    color: #18468f;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.guru-app .guru-class-tag {
+    margin-left: 4px;
+    padding: 4px 7px;
+    background: #e3eaff;
+}
+
+.guru-app .guru-inline-search {
+    display: flex;
+    min-width: 170px;
+    min-height: 40px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    border: 1px solid #dfe6f2;
+    border-radius: 9px;
+    background: #f7f9fd;
+    color: #718097;
+}
+
+.guru-app .guru-inline-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #263650;
+    font-size: 0.75rem;
+}
+
+.guru-app .guru-filter-panel,
+.guru-app .guru-history-filters,
+.guru-app .guru-verification-toolbar {
+    margin-bottom: 14px;
+}
+
+.guru-app .guru-filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.guru-app .guru-filter-panel .guru-inline-search {
+    flex: 1 1 260px;
+}
+
+.guru-app .guru-filter-panel select {
+    width: auto;
+    min-width: 150px;
+}
+
+.guru-app .guru-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.guru-app .guru-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid #e0e6f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #5a6780;
+    font-size: 0.72rem;
+}
+
+.guru-app .guru-tabs button.active {
+    border-color: #153f88;
+    background: #153f88;
+    color: #fff;
+}
+
+.guru-app .guru-tabs button span {
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: rgba(127, 147, 177, 0.14);
+    font-size: 0.64rem;
+}
+
+.guru-app .guru-metrics,
+.guru-app .guru-filter-footer,
+.guru-app .guru-bulk-bar,
+.guru-app .guru-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.guru-app .guru-metrics {
+    margin-top: 12px;
+    color: #6b7890;
+    font-size: 0.7rem;
+}
+
+.guru-app .guru-metrics strong {
+    color: #1e4f94;
+}
+
+.guru-app .guru-filter-footer {
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid #edf0f5;
+}
+
+.guru-app .guru-filter-footer > span {
+    color: #7a879b;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.guru-app .guru-bulk-bar {
+    flex-wrap: wrap;
+    margin: 12px 0;
+    padding: 12px 15px;
+    border: 1px solid #dfe8fb;
+    border-radius: 11px;
+    background: #eef3ff;
+    color: #42526d;
+    font-size: 0.74rem;
+}
+
+.guru-app .guru-bulk-bar > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guru-app .guru-review-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr);
+}
+
+.guru-app .guru-review-card {
+    overflow: hidden;
+    padding: 0;
+}
+
+.guru-app .guru-review-header {
+    display: grid;
+    gap: 7px;
+    padding: 17px 19px;
+    background: #eef3ff;
+}
+
+.guru-app .guru-review-header small {
+    color: #62728c;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.guru-app .guru-review-header > strong {
+    color: #193e7f;
+    font-size: 0.83rem;
+}
+
+.guru-app .guru-review-body {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+}
+
+.guru-app .guru-review-points {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #f5f7fc;
+    color: #65728a;
+    font-size: 0.67rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-review-points strong {
+    display: inline-block;
+    margin-top: 4px;
+    color: #172d55;
+    font-size: 1.1rem;
+}
+
+.guru-app .guru-review-points b {
+    color: #a45b08;
+}
+
+.guru-app .guru-review-body h3 {
+    margin: 0;
+    color: #233653;
+    font-size: 0.85rem;
+}
+
+.guru-app .guru-finding-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 19px;
+    color: #58667c;
+    font-size: 0.73rem;
+}
+
+.guru-app .guru-evidence {
+    display: grid;
+    gap: 8px;
+    color: #36445c;
+    font-size: 0.72rem;
+}
+
+.guru-app .guru-evidence > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guru-app .guru-evidence > div span {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #eef3ff;
+    color: #24559b;
+}
+
+.guru-app .guru-history-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.guru-app .guru-history-category {
+    font-size: 1.2rem !important;
+}
+
+.guru-app .guru-progress,
+.guru-app .osis-summary-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e7edf8;
+}
+
+.guru-app .guru-progress {
+    margin-top: 11px;
+}
+
+.guru-app .guru-progress span,
+.guru-app .osis-summary-track i {
+    display: block;
+    width: 54%;
+    height: 100%;
+    border-radius: inherit;
+    background: #2464bd;
+}
+
+.guru-app .guru-history-filters .guru-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.guru-app .guru-history-filters .guru-filter-grid .guru-inline-search {
+    grid-column: span 2;
+}
+
+.guru-app .guru-pagination {
+    flex-wrap: wrap;
+    margin-top: 14px;
+    color: #738096;
+    font-size: 0.7rem;
+}
+
+.guru-app .guru-pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.guru-app .guru-pagination button {
+    min-width: 31px;
+    height: 31px;
+    border: 1px solid #e0e6f0;
+    border-radius: 7px;
+    background: #fff;
+    color: #35445e;
+    font-size: 0.72rem;
+}
+
+.guru-app .guru-pagination button.active {
+    border-color: #143d87;
+    background: #143d87;
+    color: #fff;
+}
+
+.guru-app .guru-pagination button:disabled {
+    color: #a6afbd;
+    cursor: not-allowed;
+}
+
+.guru-app .guru-toast {
+    position: fixed;
+    z-index: 20;
+    right: 24px;
+    bottom: 24px;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 13px 17px;
+    transform: translateY(12px);
+    border: 1px solid #dce6fa;
+    border-radius: 11px;
+    background: #173f84;
+    box-shadow: 0 12px 30px rgba(14, 36, 76, 0.18);
+    color: #fff;
+    font-size: 0.8rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.guru-app .guru-toast.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.osis-app .osis-online-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border: 1px solid #cfe9dc;
+    border-radius: 999px;
+    background: #effaf4;
+    color: #16754a;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.osis-app .osis-online-badge i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1caa68;
+}
+
+.osis-app .osis-welcome-banner {
+    position: relative;
+    display: flex;
+    min-height: 205px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    padding: 27px 30px;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #102d72, #1163bb);
+    box-shadow: 0 10px 20px rgba(19, 53, 114, 0.16);
+    color: #fff;
+}
+
+.osis-app .osis-banner-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.osis-app .osis-banner-eyebrow {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffd58a;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.osis-app .osis-banner-copy h2 {
+    margin: 12px 0 7px;
+    color: #fff;
+    font-size: clamp(1.3rem, 2.3vw, 1.9rem);
+}
+
+.osis-app .osis-banner-copy p {
+    max-width: 540px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.osis-app .osis-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.osis-app .osis-banner-button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #ffd49a;
+    color: #37260f;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.osis-app .osis-banner-link {
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.osis-app .osis-banner-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.osis-app .osis-banner-orbit {
+    position: absolute;
+    top: 50%;
+    right: 15%;
+    width: 230px;
+    height: 230px;
+    transform: translateY(-50%);
+    border: 22px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+}
+
+.osis-app .orbit-two {
+    right: 0;
+    width: 310px;
+    height: 310px;
+    border-width: 1px;
+}
+
+.osis-app .osis-banner-check {
+    position: absolute;
+    top: 50%;
+    right: 22%;
+    display: grid;
+    width: 92px;
+    height: 92px;
+    transform: translateY(-50%);
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 3rem;
+}
+
+.osis-app .osis-stat-card {
+    border-top: 3px solid #dce7ff;
+}
+
+.osis-app .osis-stat-blue {
+    border-top-color: #3478d6;
+}
+
+.osis-app .osis-stat-amber {
+    border-top-color: #e9a43c;
+}
+
+.osis-app .osis-stat-red {
+    border-top-color: #e25b62;
+}
+
+.osis-app .osis-stat-symbol {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf0ff;
+    color: #1e58ab;
+}
+
+.osis-app .osis-stat-foot,
+.osis-app .osis-history-foot {
+    margin: 10px 0 0;
+    color: #6e7c92;
+    font-size: 0.71rem;
+}
+
+.osis-app .osis-foot-success {
+    color: #17774b;
+}
+
+.osis-app .osis-foot-warning {
+    color: #a35b05;
+}
+
+.osis-app .osis-section-heading {
+    margin-top: 24px;
+}
+
+.osis-app .osis-section-heading a {
+    color: #1c55a2;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.osis-app .osis-dashboard-columns {
+    grid-template-columns: minmax(0, 1.8fr) minmax(290px, 0.9fr);
+}
+
+.osis-app .osis-duty-card {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+    border-radius: 11px;
+    background: #f2f5ff;
+}
+
+.osis-app .osis-duty-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    grid-row: span 2;
+    place-items: center;
+    border-radius: 10px;
+    background: #e1eaff;
+    color: #1b57ad;
+}
+
+.osis-app .osis-duty-card div:not(.osis-duty-icon) {
+    display: grid;
+    gap: 4px;
+}
+
+.osis-app .osis-duty-card small {
+    color: #728098;
+    font-size: 0.61rem;
+    font-weight: 800;
+}
+
+.osis-app .osis-duty-card strong {
+    color: #243755;
+    font-size: 0.73rem;
+}
+
+.osis-app .osis-side-subtitle {
+    margin: 18px 0 11px;
+    color: #334562;
+    font-size: 0.82rem;
+}
+
+.osis-app .osis-inspection-layout,
+.osis-app .osis-history-layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.9fr);
+}
+
+.osis-app .osis-inspection-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.osis-app .osis-inspection-toolbar .guru-inline-search {
+    flex: 1 1 220px;
+}
+
+.osis-app .osis-inspection-toolbar select {
+    min-width: 150px;
+    padding: 9px 11px;
+    border: 1px solid #dfe6f2;
+    border-radius: 9px;
+    background: #fff;
+    color: #35445c;
+    font-size: 0.75rem;
+}
+
+.osis-app .osis-student-detail {
+    display: grid;
+    gap: 13px;
+}
+
+.osis-app .osis-student-preview {
+    background: #f2f5ff;
+}
+
+.osis-app .osis-student-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: #fafbfe;
+}
+
+.osis-app .osis-student-info span {
+    color: #78849a;
+    font-size: 0.65rem;
+}
+
+.osis-app .osis-student-info strong {
+    margin-bottom: 5px;
+    color: #31415b;
+    font-size: 0.74rem;
+}
+
+.osis-app .osis-evidence-preview {
+    overflow: hidden;
+    border: 1px solid #e4e9f2;
+    border-radius: 11px;
+}
+
+.osis-app .osis-evidence-placeholder {
+    display: grid;
+    min-height: 150px;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    background: linear-gradient(145deg, #eef2fa, #f8faff);
+    color: #66748c;
+}
+
+.osis-app .osis-evidence-placeholder > span {
+    color: #7c91b4;
+    font-size: 1.5rem;
+}
+
+.osis-app .osis-evidence-placeholder strong {
+    font-size: 0.75rem;
+}
+
+.osis-app .osis-evidence-placeholder small,
+.osis-app .osis-evidence-caption {
+    color: #8290a4;
+    font-size: 0.65rem;
+}
+
+.osis-app .osis-evidence-caption {
+    padding: 9px 11px;
+}
+
+.osis-app .osis-check-form-panel {
+    margin-top: 18px;
+}
+
+.osis-app .osis-form-code {
+    color: #65748c;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.osis-app .osis-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.osis-app .osis-check-item {
+    display: grid;
+    gap: 9px;
+    padding: 14px;
+    border: 1px solid #e5eaf3;
+    border-radius: 11px;
+}
+
+.osis-app .osis-check-item legend {
+    padding: 0 5px;
+    color: #213f7b;
+    font-size: 0.77rem;
+    font-weight: 800;
+}
+
+.osis-app .osis-check-item p {
+    margin: 0;
+    color: #748097;
+    font-size: 0.7rem;
+}
+
+.osis-app .osis-check-item label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #45536b;
+    font-size: 0.72rem;
+}
+
+.osis-app .osis-form-bottom {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.osis-app .osis-upload-field,
+.osis-app .osis-notes-field {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+}
+
+.osis-app .osis-upload-field label,
+.osis-app .osis-notes-field label {
+    color: #34425a;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.osis-app .osis-upload-field > small {
+    color: #78849a;
+    font-size: 0.65rem;
+}
+
+.osis-app .osis-upload-field input,
+.osis-app .osis-notes-field textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #34425a;
+    font-size: 0.72rem;
+}
+
+.osis-app .osis-notes-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.osis-app .osis-history-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.osis-app .osis-history-filter-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+}
+
+.osis-app .osis-history-filter-grid .guru-inline-search {
+    grid-column: auto;
+}
+
+.osis-app .osis-history-tabs {
+    margin-left: auto;
+}
+
+.osis-app .osis-history-layout {
+    margin-top: 16px;
+}
+
+.osis-app .osis-status-summary {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.osis-app .osis-status-summary > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #59677e;
+    font-size: 0.72rem;
+}
+
+.osis-app .osis-status-summary strong {
+    margin-left: auto;
+    color: #273955;
+}
+
+.osis-app .osis-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.osis-app .status-green {
+    background: #29a66a;
+}
+
+.osis-app .status-amber {
+    background: #e6a43b;
+}
+
+.osis-app .status-red {
+    background: #dc5962;
+}
+
+.osis-app .osis-summary-track {
+    height: 7px;
+}
+
+.osis-app .status-green + span + strong + .osis-summary-track i {
+    background: #29a66a;
+}
+
+.osis-app .osis-info-card {
+    margin: 15px 0;
+    padding: 13px;
+    border: 1px solid #e2e9f7;
+    border-radius: 10px;
+    background: #f1f5ff;
+}
+
+.osis-app .osis-info-card strong {
+    color: #274c88;
+    font-size: 0.75rem;
+}
+
+.osis-app .osis-info-card p {
+    margin: 6px 0 0;
+    color: #68768e;
+    font-size: 0.69rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 1200px) {
+    .guru-app .guru-shell {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .guru-app .guru-topbar {
+        gap: 12px;
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .guru-app .guru-content {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .guru-app .guru-dashboard-columns,
+    .guru-app .guru-record-layout,
+    .guru-app .guru-review-layout,
+    .guru-app .osis-inspection-layout,
+    .guru-app .osis-history-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .guru-app .guru-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .guru-app .guru-sidebar {
+        position: static;
+        height: auto;
+        min-height: 0;
+        padding: 12px 16px;
+    }
+
+    .guru-app .brand-box {
+        padding: 4px 4px 12px;
+        margin-bottom: 4px;
+    }
+
+    .guru-app .guru-nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 6px;
+    }
+
+    .guru-app .guru-nav .nav-label {
+        display: none;
+    }
+
+    .guru-app .guru-nav-item {
+        flex: 0 0 auto;
+        min-height: 38px;
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+    }
+
+    .guru-app .guru-nav-item:hover,
+    .guru-app .guru-nav-item.active {
+        border-bottom-color: #f5b84b;
+    }
+
+    .guru-app .guru-sidebar-user {
+        display: none;
+    }
+
+    .guru-app .guru-topbar {
+        position: static;
+        flex-wrap: wrap;
+    }
+
+    .guru-app .guru-global-search {
+        order: 2;
+        width: 100%;
+        max-width: none;
+    }
+
+    .guru-app .guru-icon-button {
+        margin-left: auto;
+    }
+
+    .guru-app .guru-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .guru-app .guru-action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .osis-app .osis-history-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .guru-app .guru-content {
+        padding: 18px 12px 24px;
+    }
+
+    .guru-app .guru-topbar {
+        gap: 9px;
+        padding: 10px 12px;
+    }
+
+    .guru-app .guru-breadcrumb {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .guru-app .guru-profile {
+        max-width: 170px;
+    }
+
+    .guru-app .guru-footer {
+        flex-direction: column;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .guru-app .guru-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .guru-app .guru-duty-card {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .guru-app .guru-stat-grid,
+    .guru-app .guru-stat-grid-three,
+    .guru-app .guru-history-stats,
+    .guru-app .guru-action-grid,
+    .guru-app .guru-form-grid,
+    .guru-app .guru-history-filters .guru-filter-grid,
+    .osis-app .osis-history-filter-grid,
+    .osis-app .osis-check-grid,
+    .osis-app .osis-form-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .guru-app .guru-history-filters .guru-filter-grid .guru-inline-search {
+        grid-column: auto;
+    }
+
+    .guru-app .guru-panel {
+        padding: 14px;
+    }
+
+    .guru-app .guru-panel-heading,
+    .guru-app .guru-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .guru-app .guru-filter-panel select {
+        width: 100%;
+    }
+
+    .guru-app .guru-metrics,
+    .guru-app .guru-filter-footer,
+    .guru-app .guru-bulk-bar,
+    .guru-app .guru-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .guru-app .guru-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .guru-app .guru-form-actions .guru-button {
+        width: 100%;
+    }
+
+    .osis-app .osis-welcome-banner {
+        min-height: 0;
+        padding: 22px 18px;
+    }
+
+    .osis-app .osis-banner-art {
+        width: 30%;
+        opacity: 0.6;
+    }
+
+    .osis-app .osis-banner-check {
+        right: 10%;
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        font-size: 2rem;
+    }
+
+    .osis-app .osis-history-tabs {
+        margin-left: 0;
+    }
+}
+
+.admin-topbar {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    gap: 14px;
+    margin: -24px -26px 20px;
+    padding: 9px 26px;
+    border-bottom: 1px solid #e6eaf3;
+    background: #fff;
+    color: #53617b;
+}
+
+.admin-breadcrumb {
+    display: flex;
+    min-width: 205px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+}
+
+.admin-breadcrumb strong {
+    color: #1d2f50;
+}
+
+.admin-search {
+    display: flex;
+    width: min(100%, 370px);
+    height: 40px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid #e1e7f2;
+    border-radius: 8px;
+    background: #f5f7fc;
+    color: #718097;
+}
+
+.admin-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #263650;
+    font-size: 0.76rem;
+}
+
+.admin-notification {
+    position: relative;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    margin-left: auto;
+    border: 1px solid #e5eaf2;
+    border-radius: 9px;
+    background: #fff;
+    color: #1d4789;
+}
+
+.admin-notification i {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #dc4956;
+}
+
+.admin-role-badge {
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #143b83;
+    color: #fff;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8efff;
+    color: #163f87;
+    font-weight: 800;
+}
+
+.admin-profile > span:last-child {
+    display: grid;
+    gap: 2px;
+}
+
+.admin-profile strong {
+    max-width: 190px;
+    overflow: hidden;
+    color: #253650;
+    font-size: 0.72rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-profile small {
+    color: #66748c;
+    font-size: 0.65rem;
+}
+
+.admin-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 14px 0 3px;
+    border-top: 1px solid #e2e8f3;
+    color: #68748a;
+    font-size: 0.68rem;
+}
+
+.admin-footer b {
+    margin-left: 8px;
+    color: #143b83;
+}
+
+.guru-app .guru-late-list,
+.guru-app .guru-seizure-list {
+    display: grid;
+    gap: 8px;
+}
+
+.guru-app .guru-late-list > div {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 9px;
+    background: #f3f6fd;
+    font-size: 0.7rem;
+}
+
+.guru-app .guru-late-list time {
+    color: #2456a1;
+    font-weight: 800;
+}
+
+.guru-app .guru-late-list strong {
+    overflow: hidden;
+    color: #34425a;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.guru-app .guru-late-list span {
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: #fff0d6;
+    color: #965706;
+    font-size: 0.64rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-subheading {
+    margin: 18px 0 10px;
+    color: #34425a;
+    font-size: 0.82rem;
+}
+
+.guru-app .guru-attention {
+    margin-top: 8px;
+    border-color: #f1dfdf;
+    background: #fff5f4;
+    color: #7d5050;
+}
+
+.guru-app .guru-attention strong {
+    color: #8e3137;
+}
+
+.guru-app .guru-attention-warn {
+    border-color: #f3e4c9;
+    background: #fff9ee;
+    color: #876331;
+}
+
+.guru-app .guru-attention-warn strong {
+    color: #84520d;
+}
+
+.guru-app .guru-seizure-list article {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px;
+    border-radius: 10px;
+    background: #f7f8fc;
+}
+
+.guru-app .guru-seizure-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border-radius: 10px;
+    background: #e8efff;
+    color: #1a4f9e;
+}
+
+.guru-app .guru-seizure-list article > div:last-child {
+    display: grid;
+    gap: 3px;
+}
+
+.guru-app .guru-seizure-list strong {
+    color: #2d3e58;
+    font-size: 0.75rem;
+}
+
+.guru-app .guru-seizure-list small,
+.guru-app .guru-seizure-list article span {
+    color: #758197;
+    font-size: 0.66rem;
+}
+
+.guru-app .guru-live-label {
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #eaf6ef;
+    color: #19724a;
+    font-size: 0.63rem;
+    font-weight: 700;
+}
+
+.guru-app .guru-queue-table {
+    min-width: 620px;
+}
+
+.guru-app .guru-history-table,
+.guru-app .guru-table-panel .guru-table {
+    min-width: 760px;
+}
+
+.guru-app .guru-record-layout .guru-panel,
+.guru-app .guru-item-layout .guru-panel {
+    height: 100%;
+}
+
+.osis-app .osis-status-summary .osis-summary-track i {
+    background: #2464bd;
+}
+
+.osis-app .osis-status-summary:has(.status-green) .osis-summary-track i {
+    background: #29a66a;
+}
+
+.osis-app .osis-status-summary:has(.status-amber) .osis-summary-track i {
+    background: #e6a43b;
+}
+
+.osis-app .osis-status-summary:has(.status-red) .osis-summary-track i {
+    background: #dc5962;
+}
+
+@media (max-width: 1100px) {
+    .admin-topbar {
+        flex-wrap: wrap;
+        margin: -24px -26px 18px;
+    }
+
+    .admin-search {
+        order: 2;
+        width: 100%;
+        max-width: none;
+    }
+
+    .admin-notification {
+        margin-left: auto;
+    }
+
+    .sipelta-sidebar .side-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        margin-top: 0;
+        padding-bottom: 5px;
+    }
+
+    .sipelta-sidebar .nav-label {
+        display: none;
+    }
+
+    .sipelta-sidebar .nav-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-topbar {
+        gap: 9px;
+        margin-right: -12px;
+        margin-left: -12px;
+        padding: 10px 12px;
+    }
+
+    .admin-breadcrumb {
+        width: 100%;
+    }
+
+    .admin-profile {
+        max-width: calc(100% - 130px);
+    }
+
+    .admin-footer {
+        flex-direction: column;
+    }
+
+    .osis-app .osis-history-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.guru-app .guru-review-action-form,
+.guru-app .guru-inline-edit-form {
+    display: grid;
+    min-width: 170px;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.guru-app .guru-review-action-form textarea,
+.guru-app .guru-inline-edit-form input,
+.guru-app .guru-inline-edit-form textarea,
+.guru-app .guru-inline-return-form input {
+    width: 100%;
+    min-width: 120px;
+    padding: 8px 10px;
+    border: 1px solid #dfe5ef;
+    border-radius: 8px;
+    background: #fff;
+    color: #263650;
+    font: inherit;
+    font-size: 0.72rem;
+}
+
+.guru-app .guru-inline-return-form {
+    display: grid;
+    min-width: 150px;
+    gap: 6px;
+}
+
+.guru-app .guru-inline-edit-form label {
+    color: #53617b;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.guru-app details > summary {
+    cursor: pointer;
+}
+
+.guru-app .guru-sidebar-logout-button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.guru-app .guru-sidebar-logout-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.guru-app .guru-header-logout {
+    flex: 0 0 auto;
+}
+
+.guru-app .guru-header-logout .guru-button {
+    padding: 8px 11px;
+    white-space: nowrap;
+}
+
+.admin-header-logout {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+    .guru-app .guru-header-logout .guru-button {
+        min-height: 36px;
+        padding: 7px 9px;
+        font-size: 0.68rem;
+    }
+
+    .admin-header-logout .ghost-btn {
+        padding: 7px 9px;
     }
 }

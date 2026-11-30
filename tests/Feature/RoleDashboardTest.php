@@ -18,13 +18,14 @@ class RoleDashboardTest extends TestCase
         ]);
     }
 
-    public function test_login_page_offers_all_three_roles(): void
+    public function test_login_page_uses_email_and_does_not_preselect_account_credentials(): void
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('value="admin" checked', false)
-            ->assertSee('value="guru"', false)
-            ->assertSee('value="osis"', false);
+            ->assertSee('type="email"', false)
+            ->assertSee('name="email"', false)
+            ->assertDontSee('name="role"', false)
+            ->assertDontSee('value="********"', false);
     }
 
     public function test_teacher_dashboard_is_rendered_as_an_interactive_page(): void

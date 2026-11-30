@@ -73,6 +73,7 @@ Route::middleware('supabase.auth')->group(function () {
 
     Route::middleware('supabase.role:osis')->group(function () {
         Route::post('/osis/inspeksi', [InspectionController::class, 'store'])->name('inspections.store');
+        Route::put('/osis/inspeksi/{inspection}', [InspectionController::class, 'update'])->whereNumber('inspection')->name('inspections.update');
     });
 
     Route::get('/bukti-inspeksi/{evidence}', [InspectionController::class, 'evidence'])

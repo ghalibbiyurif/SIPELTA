@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SIPELTA | Panel Guru')</title>
+    <meta name="supabase-url" content="{{ config('services.supabase.url') }}">
+    <meta name="supabase-anon-key" content="{{ config('services.supabase.anon_key') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="sipelta-body guru-app">
+    @php($userName = session('supabase_user.full_name', 'Pengguna'))
     <div class="guru-shell">
         <aside class="guru-sidebar">
             <a class="brand-box" href="{{ route('guru.dashboard') }}">
@@ -36,14 +39,17 @@
                 </a>
             </nav>
 
-            <a href="{{ route('login') }}" class="guru-sidebar-user" aria-label="Kembali ke halaman login">
-                <span class="user-avatar">R</span>
-                <span class="guru-sidebar-identity">
-                    <strong>Bu Rina Marlina, S.Pd.</strong>
-                    <small>GURU / BK</small>
-                </span>
-                <span aria-hidden="true">↪</span>
-            </a>
+            <form action="{{ route('logout') }}" method="POST" class="guru-sidebar-user" data-logout-form>
+                @csrf
+                <button type="submit" class="guru-sidebar-logout-button">
+                    <span class="user-avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($userName, 0, 1)) }}</span>
+                    <span class="guru-sidebar-identity">
+                        <strong>{{ $userName }}</strong>
+                        <small>GURU / BK · Keluar</small>
+                    </span>
+                    <span aria-hidden="true">↪</span>
+                </button>
+            </form>
         </aside>
 
         <div class="guru-workspace">
@@ -54,8 +60,12 @@
                     <input type="search" placeholder="Cari NIS, siswa, atau kelas..." data-table-search>
                 </label>
                 <button class="guru-icon-button" type="button" aria-label="Notifikasi" data-toast="Belum ada notifikasi baru.">♧<i></i></button>
-                <div class="guru-profile"><strong>Bu Rina Marlina, S.Pd.</strong><small>GURU / GURU BK</small></div>
-                <span class="guru-profile-avatar">R</span>
+                <form action="{{ route('logout') }}" method="POST" class="guru-header-logout" data-logout-form>
+                    @csrf
+                    <button class="guru-button guru-button-light" type="submit">Keluar</button>
+                </form>
+                <div class="guru-profile"><strong>{{ $userName }}</strong><small>GURU / GURU BK</small></div>
+                <span class="guru-profile-avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($userName, 0, 1)) }}</span>
             </header>
 
             <main class="guru-content">

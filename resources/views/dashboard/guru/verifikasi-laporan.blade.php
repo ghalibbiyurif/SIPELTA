@@ -3,12 +3,68 @@
 @section('title', 'SIPELTA | Verifikasi Laporan')
 
 @section('content')
-    <div class="guru-page-heading guru-heading-compact"><div><span class="guru-kicker">KEDISIPLINAN · LAPORAN OSIS</span><h1>Verifikasi Laporan Kerapihan &amp; Tata Tertib</h1><p>Validasi temuan pemeriksaan lapangan dari Tim OSIS sebelum diakumulasikan ke buku induk pelanggaran siswa.</p></div><button class="guru-button guru-button-light" data-toast="Rekap laporan berhasil disiapkan.">⇩ Ekspor Rekap Laporan</button></div>
-    <section class="guru-panel guru-verification-toolbar"><div class="guru-tabs" role="tablist" aria-label="Status laporan"><button class="active" type="button" data-filter-status="Menunggu">Menunggu <span>6 Antrean</span></button><button type="button" data-filter-status="Terverifikasi">Terverifikasi <span>42</span></button><button type="button" data-filter-status="Ditolak">Ditolak <span>3</span></button><button type="button" data-filter-status="Semua">Semua <span>51</span></button></div><div class="guru-metrics"><span>● Rasio Validasi Hari Ini: <strong>91.4%</strong></span><span>● Waktu Rata-rata: <strong>4.2 Menit</strong></span></div></section>
-    <section class="guru-panel guru-filter-panel"><label class="guru-inline-search">⌕ <input type="search" placeholder="Cari NIS, nama siswa, atau ID laporan..." data-table-search></label><select aria-label="Filter kelas"><option>Semua Kelas</option><option>XII IPS 1</option><option>XI IPA 2</option><option>X-1</option></select><select aria-label="Filter pelapor"><option>Semua Petugas OSIS</option><option>Aulia Rahma</option><option>Kevin Pratama</option></select><button class="guru-button guru-button-light" type="button" data-toast="Filter laporan diterapkan.">Terapkan Filter</button></section>
-    <div class="guru-bulk-bar"><label><input type="checkbox" data-select-all> <span data-selected-count>0</span> laporan dipilih</label><div><button class="guru-button guru-button-light" data-toast="Laporan ditandai untuk peninjauan.">◉ Tandai Peninjauan</button><button class="guru-button guru-button-primary" data-bulk-verify>✓ Verifikasi yang Dipilih</button></div></div>
-    <div class="guru-review-layout">
-        <section class="guru-panel"><div class="guru-panel-heading"><div><h2>Daftar Antrean Pemeriksaan</h2><p>Prioritas berdasarkan waktu laporan</p></div><span class="guru-live-label">Update otomatis setiap 30 dtk</span></div><div class="guru-table-wrap"><table class="guru-table guru-queue-table" data-filter-table><thead><tr><th><input type="checkbox" aria-label="Pilih semua laporan" data-select-all></th><th>Waktu</th><th>Siswa Terlapor</th><th>Pelapor OSIS</th><th>Temuan</th></tr></thead><tbody><tr data-report-status="Menunggu"><td><input type="checkbox" data-report-select></td><td>07:22 WIB<small>Hari ini</small></td><td><strong>Dimas Aditya</strong><small>XII IPS 1</small></td><td>Aulia Rahma<small>Gerbang Barat</small></td><td><span class="guru-status guru-status-danger">3 pelanggaran</span></td></tr><tr data-report-status="Menunggu"><td><input type="checkbox" data-report-select></td><td>07:18 WIB<small>Hari ini</small></td><td><strong>Rizki Pratama</strong><small>XI IPA 2</small></td><td>Kevin Pratama<small>Pos Lapangan</small></td><td><span class="guru-status guru-status-danger">1 pelanggaran</span></td></tr><tr data-report-status="Menunggu"><td><input type="checkbox" data-report-select></td><td>07:15 WIB<small>Hari ini</small></td><td><strong>Nadia Putri Lestari</strong><small>X-1</small></td><td>Aulia Rahma<small>Gerbang Barat</small></td><td><span class="guru-status guru-status-warn">2 pelanggaran</span></td></tr><tr data-report-status="Terverifikasi"><td><input type="checkbox" data-report-select></td><td>06:58 WIB<small>Hari ini</small></td><td><strong>Bagas Setiawan</strong><small>XI IPA 4</small></td><td>Kevin Pratama<small>Pos Lapangan</small></td><td><span class="guru-status guru-status-success">Terverifikasi</span></td></tr></tbody></table></div></section>
-        <aside class="guru-panel guru-review-card"><div class="guru-review-header"><small>TINJAUAN LAPORAN LAPANGAN</small><strong>#LAP-OSIS-20260311-08</strong><span class="guru-status guru-status-warn">Perlu Tindakan Guru BK</span></div><div class="guru-review-body"><div class="guru-student-preview"><span class="guru-student-avatar">DA</span><div><strong>Dimas Aditya <span class="guru-class-tag">XII IPS 1</span></strong><small>NIS: 222310088 · Wali: Drs. H. Mamat Rohimat</small></div></div><div class="guru-review-points"><span>AKUMULASI DISIPLIN SISWA<br><strong>55 Poin</strong></span><b>+15 Poin Baru</b></div><h3>Hasil Pemeriksaan Kerapihan</h3><ul class="guru-finding-list"><li>Seragam: baju &amp; celana <strong>Tidak sesuai</strong></li><li>Atribut sekolah: dasi &amp; badge <strong>Tidak sesuai</strong></li><li>Sepatu &amp; kaos kaki <strong>Tidak sesuai</strong></li></ul><div class="guru-evidence"><strong>Lampiran bukti laporan</strong><div><span>📷 Bukti seragam</span><span>📷 Bukti atribut</span></div></div><label class="guru-field-label" for="review-note">Catatan pembinaan Guru BK / Piket</label><textarea id="review-note" rows="3" placeholder="Tulis arahan pembinaan untuk siswa..."></textarea><div class="guru-form-actions"><button class="guru-button guru-button-danger" data-review-action="Ditolak">✕ Tolak Laporan</button><button class="guru-button guru-button-primary" data-review-action="Terverifikasi">✓ Verifikasi &amp; Simpan</button></div></div></aside>
+    <div class="guru-page-heading guru-heading-compact">
+        <div><span class="guru-kicker">KEDISIPLINAN · LAPORAN SISWA</span><h1>Verifikasi Laporan Kerapihan &amp; Tata Tertib</h1><p>Tinjau laporan yang tersimpan di database sebelum menetapkan status tindak lanjut.</p></div>
+        <a class="guru-button guru-button-light" href="{{ route('reports.export') }}">⇩ Ekspor Rekap Laporan</a>
     </div>
+    @if (session('status'))<div class="notice success">{{ session('status') }}</div>@endif
+    @if ($errors->any())<div class="notice error">{{ $errors->first() }}</div>@endif
+
+    <section class="guru-panel guru-verification-toolbar">
+        <div class="guru-tabs" role="tablist" aria-label="Status laporan">
+            <button class="active" type="button" data-filter-status="menunggu">Menunggu <span>{{ $reportStatusCounts['menunggu'] ?? 0 }}</span></button>
+            <button type="button" data-filter-status="terverifikasi">Terverifikasi <span>{{ $reportStatusCounts['terverifikasi'] ?? 0 }}</span></button>
+            <button type="button" data-filter-status="ditolak">Ditolak <span>{{ $reportStatusCounts['ditolak'] ?? 0 }}</span></button>
+            <button type="button" data-filter-status="semua">Semua <span>{{ array_sum($reportStatusCounts ?? []) }}</span></button>
+        </div>
+    </section>
+
+    <section class="guru-panel guru-filter-panel">
+        <label class="guru-inline-search">⌕ <input type="search" placeholder="Cari nama, NIS, kategori, atau catatan..." data-table-search></label>
+    </section>
+
+    <section class="guru-panel guru-table-panel">
+        <div class="guru-panel-heading"><div><h2>Daftar Laporan</h2><p>Urutan berdasarkan waktu kejadian terbaru.</p></div><span class="guru-count-badge">{{ $reports->count() }}</span></div>
+        <div class="guru-table-wrap">
+            <table class="guru-table guru-queue-table" data-filter-table>
+                <thead><tr><th>Waktu</th><th>Siswa</th><th>Pelapor</th><th>Kategori &amp; Temuan</th><th>Bukti</th><th>Status / Tindakan</th></tr></thead>
+                <tbody>
+                    @forelse ($reports as $report)
+                        @php($reportFindings = $report->inspection_id ? $inspectionFindings->get($report->inspection_id, collect()) : collect())
+                        @php($reportEvidence = $report->inspection_id ? $inspectionEvidence->get($report->inspection_id, collect()) : collect())
+                        <tr data-report-status="{{ $report->status }}">
+                            <td>{{ \Illuminate\Support\Carbon::parse($report->occurred_at)->format('d M Y H:i') }}<small>#{{ $report->id }}</small></td>
+                            <td><strong>{{ $report->student_name }}</strong><small>{{ $report->class_name ?? '—' }} · NIS {{ $report->nis }}</small></td>
+                            <td>{{ $report->reporter_name ?? '—' }}</td>
+                            <td><strong>{{ $report->category_name }}</strong><small>{{ $report->description ?: '—' }}</small>
+                                @foreach ($reportFindings->where('is_compliant', false) as $finding)<small>{{ $finding->criterion_label }}@if ($finding->details): {{ $finding->details }}@endif</small>@endforeach
+                                <span class="guru-point-badge">+{{ number_format($report->points) }} poin</span>
+                            </td>
+                            <td>
+                                @forelse ($reportEvidence as $photo)
+                                    <a class="guru-text-button" href="{{ route('inspection-evidence.show', $photo->id) }}" target="_blank" rel="noopener">{{ $photo->original_name }}</a>
+                                @empty
+                                    —
+                                @endforelse
+                            </td>
+                            <td>
+                                <span class="guru-status {{ $report->status === 'terverifikasi' ? 'guru-status-success' : ($report->status === 'menunggu' ? 'guru-status-warn' : 'guru-status-danger') }}">{{ ucfirst($report->status) }}</span>
+                                @if ($report->status === 'menunggu')
+                                    <form method="POST" action="{{ route('reports.verify', $report->id) }}" class="guru-review-action-form">
+                                        @csrf @method('PATCH')
+                                        <label class="sr-only" for="review-note-{{ $report->id }}">Catatan tindak lanjut</label>
+                                        <textarea id="review-note-{{ $report->id }}" name="notes" rows="2" maxlength="5000" placeholder="Catatan tindak lanjut (opsional)"></textarea>
+                                        <button class="guru-button guru-button-primary" type="submit" name="status" value="terverifikasi">✓ Verifikasi</button>
+                                        <button class="guru-button guru-button-danger" type="submit" name="status" value="ditolak">Tolak</button>
+                                    </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="6">Belum ada laporan pelanggaran.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
 @endsection

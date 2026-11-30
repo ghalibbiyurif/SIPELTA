@@ -274,6 +274,75 @@ class DatabaseIntegrationTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_all_role_layouts_offer_logout_and_logout_clears_the_application_session(): void
+    {
+        $rolePages = [
+            [self::ADMIN_ID, 'admin', '/admin'],
+            [self::TEACHER_ID, 'guru', '/guru'],
+            [self::OSIS_ID, 'osis', '/osis'],
+        ];
+
+        foreach ($rolePages as [$id, $role, $url]) {
+            $this->withSession($this->sessionData($id, $role))
+                ->get($url)
+                ->assertOk()
+                ->assertSee('action="'.route('logout').'"', false)
+                ->assertSee('data-logout-form', false)
+                ->assertSee('name="_token"', false);
+        }
+
+        $this->withSession($this->sessionData(self::TEACHER_ID, 'guru'))
+            ->post(route('logout'))
+            ->assertRedirect(route('login'))
+            ->assertSessionMissing('supabase_user');
+    }
+
+    public function test_role_subpages_render_database_records_and_real_actions(): void
+    {
+        $this->withSession($this->sessionData(self::TEACHER_ID, 'guru'))
+            ->post('/laporan', [
+                'student_id' => 1,
+                'category_id' => 1,
+                'description' => 'Catatan untuk verifikasi',
+            ])
+            ->assertRedirect();
+        $reportId = DB::table('violation_reports')->value('id');
+
+        $this->withSession($this->sessionData(self::TEACHER_ID, 'guru'))
+            ->get('/guru/catat-keterlambatan')
+            ->assertOk()
+            ->assertSee('Siswa Contoh')
+            ->assertSee('action="'.route('reports.store').'"', false);
+
+        $this->withSession($this->sessionData(self::TEACHER_ID, 'guru'))
+            ->get('/guru/periksa-barang')
+            ->assertOk()
+            ->assertSee('Barang Sitaan')
+            ->assertSee('action="'.route('confiscated-items.store').'"', false);
+
+        $this->withSession($this->sessionData(self::TEACHER_ID, 'guru'))
+            ->get('/guru/verifikasi-laporan')
+            ->assertOk()
+            ->assertSee('Verifikasi Laporan Kerapihan')
+            ->assertSee('action="'.route('reports.verify', $reportId).'"', false);
+
+        $this->withSession($this->sessionData(self::TEACHER_ID, 'guru'))
+            ->get('/guru/riwayat-pelanggaran')
+            ->assertOk()
+            ->assertSee('Total Pelanggaran Terekam');
+
+        $this->withSession($this->sessionData(self::OSIS_ID, 'osis'))
+            ->get('/osis?page=periksa-kerapihan')
+            ->assertOk()
+            ->assertSee('name="findings[uniform]"', false)
+            ->assertSee('action="'.route('inspections.store').'"', false);
+
+        $this->withSession($this->sessionData(self::OSIS_ID, 'osis'))
+            ->get('/osis?page=riwayat-laporan')
+            ->assertOk()
+            ->assertSee('Daftar Riwayat Pemeriksaan');
+    }
+
     public function test_session_redirects_to_the_dashboard_after_database_role_changes(): void
     {
         DB::table('profiles')->where('id', self::TEACHER_ID)->update(['role' => 'admin']);
@@ -432,23 +501,30 @@ class DatabaseIntegrationTest extends TestCase
         ]);
     }
 
-    public function test_login_role_choice_must_match_database_role(): void
+    public function test_login_redirect_uses_the_role_stored_in_the_database(): void
     {
         config([
             'services.supabase.url' => 'https://supabase.example.test',
             'services.supabase.anon_key' => 'public-test-key',
         ]);
         Http::fake([
-            'https://supabase.example.test/auth/v1/user' => Http::response(['id' => self::ADMIN_ID], 200),
+            'https://supabase.example.test/auth/v1/user' => Http::sequence()
+                ->push(['id' => self::ADMIN_ID], 200)
+                ->push(['id' => self::TEACHER_ID], 200)
+                ->push(['id' => self::OSIS_ID], 200),
         ]);
 
-        $this->postJson('/auth/session', ['access_token' => 'valid-token', 'role' => 'guru'])
-            ->assertForbidden()
-            ->assertJsonPath('message', 'Pilihan peran tidak sesuai dengan peran akun. Pilih peran yang terdaftar untuk akun ini.');
-
-        $this->postJson('/auth/session', ['access_token' => 'valid-token', 'role' => 'admin'])
+        $this->postJson('/auth/session', ['access_token' => 'admin-token'])
             ->assertOk()
             ->assertJsonPath('redirect', route('admin.dashboard'));
+
+        $this->postJson('/auth/session', ['access_token' => 'teacher-token'])
+            ->assertOk()
+            ->assertJsonPath('redirect', route('guru.dashboard'));
+
+        $this->postJson('/auth/session', ['access_token' => 'osis-token'])
+            ->assertOk()
+            ->assertJsonPath('redirect', route('osis.dashboard'));
     }
 
     public function test_osis_inspection_saves_findings_and_routes_it_to_teacher_verification(): void
@@ -483,6 +559,24 @@ class DatabaseIntegrationTest extends TestCase
             'reported_by' => self::OSIS_ID,
             'points_awarded' => 20,
             'status' => 'menunggu',
+        ]);
+
+        $this->withSession($this->sessionData(self::OSIS_ID, 'osis'))
+            ->put("/osis/inspeksi/{$inspection->id}", [
+                'occurred_at' => now()->subMinutes(5)->format('Y-m-d H:i:s'),
+                'location' => 'Pos Lapangan',
+                'notes' => 'Catatan hasil perbaikan',
+            ])
+            ->assertRedirect(route('osis.dashboard', ['page' => 'periksa-kerapihan']));
+
+        $this->assertDatabaseHas('student_inspections', [
+            'id' => $inspection->id,
+            'location' => 'Pos Lapangan',
+            'notes' => 'Catatan hasil perbaikan',
+        ]);
+        $this->assertDatabaseHas('violation_reports', [
+            'inspection_id' => $inspection->id,
+            'description' => 'Catatan hasil perbaikan',
         ]);
 
         $this->withSession($this->sessionData(self::TEACHER_ID, 'guru'))

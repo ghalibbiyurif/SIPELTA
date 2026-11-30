@@ -3,16 +3,76 @@
 @section('title', 'SIPELTA | Periksa Barang Bawaan')
 
 @section('content')
-    <div class="guru-page-heading guru-heading-compact"><div><span class="guru-kicker">PIKET GERBANG BARAT · SHIFT PAGI</span><h1>Pemeriksaan Barang Bawaan Siswa</h1><p>Catat barang yang tidak sesuai tata tertib dengan bukti pemeriksaan.</p></div><button class="guru-button guru-button-primary" data-scroll-to="seizure-form">＋ Catat Barang Sitaan</button></div>
-    <section class="guru-stat-grid guru-stat-grid-three"><article class="guru-stat-card"><div class="guru-stat-title">Pemeriksaan Hari Ini</div><strong>6 <small>Siswa</small></strong><p>4 pemeriksaan selesai</p></article><article class="guru-stat-card guru-stat-warning"><div class="guru-stat-title">Barang Diamankan</div><strong>2 <small>Barang</small></strong><p>1 menunggu pengambilan</p></article><article class="guru-stat-card guru-stat-blue"><div class="guru-stat-title">Perlu Tindak Lanjut</div><strong>3 <small>Laporan</small></strong><p>Menunggu verifikasi Guru BK</p></article></section>
+    <div class="guru-page-heading guru-heading-compact">
+        <div><span class="guru-kicker">PIKET GERBANG BARAT · SHIFT PAGI</span><h1>Pemeriksaan Barang Bawaan Siswa</h1><p>Catat barang yang diamankan dan rekam pengembaliannya pada database.</p></div>
+        <button class="guru-button guru-button-primary" type="button" data-scroll-to="seizure-form">＋ Catat Barang Sitaan</button>
+    </div>
+    @if (session('status'))<div class="notice success">{{ session('status') }}</div>@endif
+    @if ($errors->any())<div class="notice error">{{ $errors->first() }}</div>@endif
+
+    <section class="guru-stat-grid guru-stat-grid-three">
+        <article class="guru-stat-card"><div class="guru-stat-title">Pemeriksaan Hari Ini</div><strong>{{ number_format($itemsToday) }} <small>Barang</small></strong><p>Tercatat di database</p></article>
+        <article class="guru-stat-card guru-stat-warning"><div class="guru-stat-title">Barang Masih Disita</div><strong>{{ number_format($itemsHeld) }} <small>Barang</small></strong><p>Menunggu pengembalian</p></article>
+        <article class="guru-stat-card guru-stat-blue"><div class="guru-stat-title">Laporan Menunggu</div><strong>{{ number_format($pendingReports) }} <small>Laporan</small></strong><p>Menunggu verifikasi Guru BK</p></article>
+    </section>
+
     <div class="guru-record-layout guru-item-layout">
-        <section class="guru-panel" id="seizure-form"><div class="guru-panel-heading"><div><h2>Formulir Pencatatan Barang Sitaan</h2><p>Lengkapi identitas siswa dan detail barang bawaan.</p></div><span class="guru-soft-badge">BST-2026-0311-04</span></div>
-            <form class="guru-form" data-feedback-form data-success="Simulasi: barang sitaan belum tersimpan karena formulir belum terhubung ke database.">
-                <div class="guru-form-grid"><div class="guru-form-full"><label for="item-student">Nama / NIS Siswa</label><input id="item-student" placeholder="Cari siswa dengan NIS atau nama" required></div><div class="guru-form-full"><label for="item-name">Nama dan merek barang sitaan</label><input id="item-name" placeholder="Contoh: Vape / Rokok Elektrik" required></div><div><label for="item-category">Kategori barang</label><select id="item-category" required><option value="">Pilih kategori</option><option>Rokok / Vape / Tembakau</option><option>Barang elektronik</option><option>Atribut sekolah</option><option>Lainnya</option></select></div><div><label for="item-quantity">Jumlah / kuantitas</label><input id="item-quantity" placeholder="Contoh: 1 buah" required></div><div><label for="item-condition">Kondisi fisik</label><select id="item-condition"><option>Baik</option><option>Rusak</option></select></div><div><label for="item-locker">Lokasi penyimpanan</label><input id="item-locker" value="Loker Aman BK - No. 04"></div><fieldset class="guru-choice-field"><legend>Status sitaan awal</legend><label><input type="radio" name="item-status" value="Diamankan" checked> Disita (dalam pengamanan)</label><label><input type="radio" name="item-status" value="Dikembalikan"> Dikembalikan ke orang tua</label></fieldset><div class="guru-form-full"><label for="item-notes">Catatan petugas</label><textarea id="item-notes" rows="3" placeholder="Catatan pemeriksaan (opsional)"></textarea></div></div>
-                <div class="guru-points-callout"><strong>Otomatisasi Sistem: +20 Poin Tata Tertib</strong><span>Data sitaan masuk ke riwayat siswa dan dapat ditindaklanjuti Guru BK.</span></div><div class="guru-form-actions"><button class="guru-button guru-button-light" type="reset">Reset</button><button class="guru-button guru-button-primary" type="submit">▣ Simpan &amp; Amankan Barang</button></div>
+        <section class="guru-panel" id="seizure-form">
+            <div class="guru-panel-heading"><div><h2>Formulir Pencatatan Barang Sitaan</h2><p>Lengkapi identitas siswa dan detail barang bawaan.</p></div></div>
+            <form method="POST" action="{{ route('confiscated-items.store') }}" class="guru-form">
+                @csrf
+                <div class="guru-form-grid">
+                    <div class="guru-form-full"><label for="item-student">Siswa</label><select id="item-student" name="student_id" required><option value="">Pilih siswa</option>@foreach ($students as $student)<option value="{{ $student->id }}" @selected(old('student_id') == $student->id)>{{ $student->full_name }} — {{ $student->nis }}</option>@endforeach</select></div>
+                    <div class="guru-form-full"><label for="item-name">Nama barang sitaan</label><input id="item-name" name="item_name" value="{{ old('item_name') }}" maxlength="255" required></div>
+                    <div><label for="item-time">Waktu penyitaan</label><input id="item-time" type="datetime-local" name="confiscated_at" value="{{ old('confiscated_at', now()->format('Y-m-d\TH:i')) }}" required></div>
+                    <div class="guru-form-full"><label for="item-notes">Kategori dan catatan</label><textarea id="item-notes" name="description" rows="3" maxlength="5000" placeholder="Kategori, jumlah, lokasi penyimpanan, dan catatan petugas">{{ old('description') }}</textarea></div>
+                </div>
+                <div class="guru-info-callout">Barang yang disimpan akan berstatus “Disita”. Gunakan aksi pada riwayat untuk mencatat penyerahan kembali kepada orang tua/wali.</div>
+                <div class="guru-form-actions"><button class="guru-button guru-button-light" type="reset">Reset</button><button class="guru-button guru-button-primary" type="submit">▣ Simpan &amp; Amankan Barang</button></div>
             </form>
         </section>
-        <aside class="guru-panel"><div class="guru-panel-heading"><div><h2>Barang Sitaan Terbaru</h2><p>Barang yang diamankan hari ini</p></div><span class="guru-count-badge">8</span></div><div class="guru-seizure-list"><article><div class="guru-seizure-icon">▣</div><div><strong>Vape Pod</strong><small>Fajar Nugraha · X-4</small><span>Diamankan · 07:22 WIB</span></div></article><article><div class="guru-seizure-icon">▤</div><div><strong>Smartphone</strong><small>Kevin Maulana · XII IPS 2</small><span>Menunggu pengambilan · 07:05 WIB</span></div></article><article><div class="guru-seizure-icon">▣</div><div><strong>Rokok elektrik</strong><small>Rizki Pratama · XI IPA 2</small><span>Dikembalikan ke orang tua</span></div></article></div><div class="guru-info-callout">ⓘ Barang sitaan disimpan di Loker BK. Pengambilan dilakukan oleh orang tua/wali murid.</div></aside>
+        <aside class="guru-panel">
+            <div class="guru-panel-heading"><div><h2>Barang Sitaan Terbaru</h2><p>Data barang dari database</p></div><span class="guru-count-badge">{{ $confiscatedItems->count() }}</span></div>
+            <div class="guru-seizure-list">
+                @forelse ($confiscatedItems->take(5) as $item)
+                    <article><div class="guru-seizure-icon">▣</div><div><strong>{{ $item->item_name }}</strong><small>{{ $item->student_name }} · {{ $item->class_name ?? '—' }}</small><span>{{ ucfirst($item->status) }} · {{ \Illuminate\Support\Carbon::parse($item->confiscated_at)->format('H:i') }}</span></div></article>
+                @empty
+                    <p>Belum ada barang sitaan tercatat.</p>
+                @endforelse
+            </div>
+            <div class="guru-info-callout">ⓘ Catat identitas penerima saat barang diserahkan kembali.</div>
+        </aside>
     </div>
-    <section class="guru-panel guru-table-panel"><div class="guru-panel-heading"><div><h2>Daftar Pemeriksaan Hari Ini</h2><p>Catatan barang bawaan siswa</p></div><label class="guru-inline-search">⌕ <input type="search" placeholder="Cari siswa atau barang..." data-table-search></label></div><div class="guru-table-wrap"><table class="guru-table" data-filter-table><thead><tr><th>Waktu</th><th>Siswa</th><th>Kelas</th><th>Barang</th><th>Status Sitaan</th><th>Lokasi</th></tr></thead><tbody><tr><td>07:22 WIB</td><td>Fajar Nugraha<small>NIS: 242510079</small></td><td>X-4</td><td>Vape pod</td><td><span class="guru-status guru-status-warn">Diamankan</span></td><td>Loker BK No. 04</td></tr><tr><td>07:05 WIB</td><td>Kevin Maulana<small>NIS: 232410290</small></td><td>XII IPS 2</td><td>Smartphone</td><td><span class="guru-status guru-status-pending">Menunggu wali</span></td><td>Loker BK No. 02</td></tr></tbody></table></div></section>
+
+    <section class="guru-panel guru-table-panel">
+        <div class="guru-panel-heading"><div><h2>Riwayat Barang Sitaan</h2><p>Catatan barang bawaan siswa</p></div><label class="guru-inline-search">⌕ <input type="search" placeholder="Cari siswa atau barang..." data-table-search></label></div>
+        <div class="guru-table-wrap"><table class="guru-table" data-filter-table>
+            <thead><tr><th>Waktu</th><th>Siswa</th><th>Kelas</th><th>Barang &amp; Catatan</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+                @forelse ($confiscatedItems as $item)
+                    <tr>
+                        <td>{{ \Illuminate\Support\Carbon::parse($item->confiscated_at)->format('d M Y H:i') }}</td>
+                        <td><strong>{{ $item->student_name }}</strong><small>NIS: {{ $item->nis }}</small></td>
+                        <td>{{ $item->class_name ?? '—' }}</td>
+                        <td>{{ $item->item_name }}<small>{{ $item->description ?: '—' }}</small></td>
+                        <td><span class="guru-status {{ $item->status === 'disita' ? 'guru-status-warn' : 'guru-status-success' }}">{{ ucfirst($item->status) }}</span>@if ($item->returned_to)<small>Diserahkan kepada {{ $item->returned_to }}</small>@endif</td>
+                        <td>
+                            @if ($item->status === 'disita')
+                                <form method="POST" action="{{ route('confiscated-items.return', $item->id) }}" class="guru-inline-return-form">
+                                    @csrf @method('PATCH')
+                                    <label class="sr-only" for="returned-to-{{ $item->id }}">Nama penerima</label>
+                                    <input id="returned-to-{{ $item->id }}" name="returned_to" maxlength="255" placeholder="Nama penerima" required>
+                                    <button class="guru-text-button" type="submit">Catat kembali</button>
+                                </form>
+                            @else
+                                <span>—</span>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6">Belum ada barang sitaan tercatat.</td></tr>
+                @endforelse
+            </tbody>
+        </table></div>
+    </section>
 @endsection

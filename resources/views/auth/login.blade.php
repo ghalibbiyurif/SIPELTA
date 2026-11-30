@@ -16,88 +16,72 @@
                 <span class="brand-inst">SMAN 1 CILEUNYI</span>
             </div>
             <div class="brand-content">
-                <span class="brand-kicker">SISTEM KEDISIPLINAN SISWA</span>
-                <h1>Mewujudkan Lingkungan Sekolah yang Tertib, Aman, dan Berintegritas.</h1>
-                <p>Platform pencatatan, pemantauan, dan pembinaan kedisiplinan siswa SMAN 1 Cileunyi berbasis data terpadu dan transparan.</p>
+                <span class="brand-kicker">APLIKASI MANAJEMEN TATA TERTIB TERPADU</span>
+                <h1>SIPELTA</h1>
+                <p>Sistem Pencatatan Pelanggaran Tata Tertib Siswa SMAN 1 Cileunyi.</p>
                 <div class="feature-list">
                     <div class="feature-item">
-                        <span>Pencatatan Presisi</span>
-                        <small>Rekap pelanggaran, keterlambatan, dan barang sitaan secara real-time.</small>
+                        <span>Pencatatan Lebih Terstruktur</span>
+                        <small>Input digital pelanggaran, keterlambatan, dan penyitaan barang secara real-time.</small>
                     </div>
                     <div class="feature-item">
-                        <span>Verifikasi Terpadu</span>
-                        <small>Validasi laporan oleh Guru BK dan staf tata tertib dengan alur berjenjang.</small>
+                        <span>Verifikasi Laporan Berjenjang</span>
+                        <small>Alur validasi laporan dari petugas OSIS, Guru Piket atau BK, hingga Admin Sekolah.</small>
                     </div>
                     <div class="feature-item">
-                        <span>Kolaborasi OSIS</span>
-                        <small>Pemeriksaan rutin seragam dan atribut oleh petugas OSIS terdaftar.</small>
+                        <span>Analisis Tren Pelanggaran</span>
+                        <small>Ringkasan data untuk mendukung pembinaan siswa yang lebih terarah.</small>
                     </div>
                 </div>
             </div>
             <div class="brand-footer">
                 <div class="brand-stat">
-                    <span>STATUS SISTEM</span>
-                    <strong>Sistem Normal</strong>
+                    <span>PORTAL SEKOLAH</span>
+                    <strong>SMAN 1 Cileunyi</strong>
                 </div>
                 <div class="brand-stat">
-                    <span>VERSI</span>
-                    <strong>v2.4.0 (2026)</strong>
+                    <span>TAHUN AJARAN</span>
+                    <strong>2025/2026</strong>
                 </div>
             </div>
         </div>
 
         <div class="form-panel">
             <div class="form-content">
-                <div class="login-tag">PORTAL MASUK</div>
                 <h2>Masuk ke Akun Anda</h2>
                 <p>Silakan masukkan kredensial terdaftar untuk mengakses sistem SIPELTA.</p>
 
                 <form class="login-form" id="supabase-login-form" data-role-login>
                     @csrf
-                    <label for="email">Email / Username</label>
-                    <div class="field">
-                        <span class="field-icon">◌</span>
-                        <input id="email" name="email" type="text" autocomplete="username" value="guru.piket@sman1cileunyi.sch.id" required aria-label="Email atau username">
-                    </div>
-
-                    <label for="password">Kata Sandi</label>
-                    <div class="field password-field">
-                        <span class="field-icon">◍</span>
-                        <input id="password" name="password" type="password" autocomplete="current-password" value="********" required aria-label="Kata sandi">
-                        <span class="eye">◉</span>
-                    </div>
-
-                    <div class="form-row">
-                        <label class="checkbox-row"><input type="checkbox" checked> <span>Ingat saya</span></label>
-                        <a href="#">Lupa kata sandi?</a>
-                    </div>
-
-                    <fieldset class="role-switcher">
-                        <legend>Login sebagai</legend>
-                        <div class="pill-group" role="radiogroup" aria-label="Pilih peran akun">
-                            <label class="role-option">
-                                <input type="radio" name="role" value="admin" checked required>
-                                <span>Admin</span>
-                            </label>
-                            <label class="role-option">
-                                <input type="radio" name="role" value="guru" required>
-                                <span>Guru</span>
-                            </label>
-                            <label class="role-option">
-                                <input type="radio" name="role" value="osis" required>
-                                <span>OSIS</span>
-                            </label>
+                    <div class="login-field">
+                        <label for="email">Email terdaftar</label>
+                        <div class="field">
+                            <span class="field-icon" aria-hidden="true">@</span>
+                            <input id="email" name="email" type="email" autocomplete="username" placeholder="nama@sekolah.sch.id" required aria-label="Email terdaftar">
                         </div>
-                    </fieldset>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">Kata sandi</label>
+                        <div class="field">
+                            <span class="field-icon" aria-hidden="true">●</span>
+                            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required aria-label="Kata sandi">
+                        </div>
+                    </div>
 
                     <p id="login-error" class="login-error" role="alert" @if ($errors->has('login')) @else hidden @endif>{{ $errors->first('login') }}</p>
 
                     <button type="submit" class="primary-btn" id="login-submit">Masuk <span>→</span></button>
                 </form>
 
+                <div class="role-availability">
+                    <span>Peran yang tersedia</span>
+                    <div><strong>Admin</strong><strong>Guru</strong><strong>OSIS</strong></div>
+                </div>
+
                 <div class="info-box">
                     <span class="info-icon">i</span>
-                    <p>Akses sesuai peran: Admin, Guru, dan OSIS. Pilihan peran harus sesuai dengan peran akun yang diberikan administrator. Hubungi admin sekolah jika belum memiliki akun atau mengalami kendala login.</p>
+                    <p>Halaman tujuan ditentukan otomatis dari peran akun Anda. Gunakan email yang terdaftar di Supabase Auth.</p>
                 </div>
 
                 <div class="contact-row">

@@ -14,7 +14,6 @@ class SupabaseSessionController extends Controller
     {
         $validated = $request->validate([
             'access_token' => ['required', 'string', 'max:8192'],
-            'role' => ['required', 'in:admin,guru,osis'],
         ]);
 
         $supabaseUrl = config('services.supabase.url');
@@ -58,12 +57,6 @@ class SupabaseSessionController extends Controller
         if (! in_array($profile->role, ['admin', 'guru', 'osis'], true)) {
             return response()->json([
                 'message' => 'Peran akun tidak dikenali. Hubungi administrator.',
-            ], 403);
-        }
-
-        if ($validated['role'] !== $profile->role) {
-            return response()->json([
-                'message' => 'Pilihan peran tidak sesuai dengan peran akun. Pilih peran yang terdaftar untuk akun ini.',
             ], 403);
         }
 

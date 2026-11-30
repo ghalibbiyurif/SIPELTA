@@ -21,6 +21,7 @@ class ConfiscatedItemController extends Controller
             ],
             'item_name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:5000'],
+            'confiscated_at' => ['nullable', 'date'],
         ]);
 
         DB::table('confiscated_items')->insert([
@@ -29,7 +30,7 @@ class ConfiscatedItemController extends Controller
             'item_name' => $validated['item_name'],
             'description' => $validated['description'] ?? null,
             'confiscated_by' => $request->session()->get('supabase_user.id'),
-            'confiscated_at' => now(),
+            'confiscated_at' => $validated['confiscated_at'] ?? now(),
             'status' => 'disita',
             'created_at' => now(),
             'updated_at' => now(),
